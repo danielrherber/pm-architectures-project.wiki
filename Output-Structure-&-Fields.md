@@ -31,4 +31,4 @@ ans =
        sumadj: 8
             G: [1×1 graph]
 ````
-There are a total of 16 entries in the structure ```FinalGraphs```.
+There are a total of 16 entries in the structure ```FinalGraphs``` for this example.
