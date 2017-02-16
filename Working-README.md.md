@@ -33,7 +33,7 @@ Many elements of this project are discussed in the following papers. Please cite
 ### External Includes ####
 * See [INSTALL_PM_Architectures_Project.m](https://github.com/danielrherber/pm-architectures-project/blob/master/INSTALL_PM_Architectures_Project.m) for more information
 * **MATLAB File Exchange Submission IDs** (10922, 23629, 29438, 40397, 44673, 47246)
-* **Python** (Python 3.5, numpy package, igraph package), optional depending on isomorphism checking option
+* **Python** (Python 3.5, numpy package, igraph package), *optional depending on isomorphism checking option*
 
 ### Contributors ###
 * [Daniel R. Herber](https://github.com/danielrherber) (primary)
