@@ -19,9 +19,9 @@ Generate the set of unique useful architectures with a perfect matching-based ap
 ```matlab
 INSTALL_PM_Architectures_Project
 ```
-* See [ex_CaseStudy1.m](https://github.com/danielrherber/pm-architectures-project/blob/master/examples/idetc2016_60212/ex_CaseStudy1.m) for an example with problem setup and options
+* See [md-16-1635/ex_md161635_CaseStudy1.m](https://github.com/danielrherber/pm-architectures-project/blob/master/examples/md-16-1635/ex_md161635_CaseStudy1.m) for an example with problem setup and options
 ```matlab
-open ex_CaseStudy1
+open md-16-1635/ex_md161635_CaseStudy1
 ```
 
 ### Citation ###
