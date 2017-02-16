@@ -35,13 +35,7 @@ See [INSTALL_PM_Architectures_Project.m](https://github.com/danielrherber/pm-arc
 
 **Python** (Python 3.5, numpy package, igraph package)
 
-##### MATLAB File Exchange Submission IDs #####
-* 10922
-* 23629
-* 29438
-* 40397
-* 44673
-* 47246
+**MATLAB File Exchange Submission IDs** (10922, 23629, 29438, 40397, 44673, 47246)
 
 ### Contributors ###
 * [Daniel R. Herber](https://github.com/danielrherber) (primary)
