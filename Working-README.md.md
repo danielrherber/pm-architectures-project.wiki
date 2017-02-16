@@ -33,10 +33,7 @@ Many elements of this project are discussed in the following papers. Please cite
 ### Include ####
 See [INSTALL_PM_Architectures_Project.m](https://github.com/danielrherber/pm-architectures-project/blob/master/INSTALL_PM_Architectures_Project.m) for more information.
 
-##### Python #####
-* Python 3.5
-* numpy package
-* igraph package
+**Python** (Python 3.5, numpy package, igraph package)
 
 ##### MATLAB File Exchange Submission IDs #####
 * 10922
