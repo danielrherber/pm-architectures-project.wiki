@@ -1,6 +1,7 @@
 ## Fields
 When the code has completed for a particular architecture problem, the output is a structure with a length equal to the number of found graphs. Each graph will have the following fields:
-* ```A``` : Adjacency matrix (double type with size n x n where n is the number of components)
+* ```A``` : Adjacency matrix with binary-valued edges (double type with size n x n where n is the number of components)
+* ```Am``` : Adjacency matrix with multiple edges possible between components (double type with size n x n where n is the number of components)
 * ```L``` : String-based colored labels for each component replicate
 * ```Ln``` : Number-based colored labels for each component replicate
 * ```N``` : Perfect matching number between 1 and N!! where N is the maximum number of ports
@@ -12,7 +13,7 @@ When the code has completed for a particular architecture problem, the output is
 * ```G``` : MATLAB graph object
 
 ## Example
-Using ex_CaseStudy1.m, the first outputted graph has the following fields:
+Using ex_md161635_CaseStudy1.m, the first outputted graph has the following fields:
 ```
 >> FinalGraphs{1}
 
@@ -21,6 +22,7 @@ ans =
   struct with fields:
 
             A: [6×6 double]
+           Am: [6×6 double]
             L: {'R'  'G'  'G'  'B'  'B'  'B'}
            Ln: [1 2 2 3 3 3]
             N: 945
