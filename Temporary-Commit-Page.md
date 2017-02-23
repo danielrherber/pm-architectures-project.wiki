@@ -9,4 +9,4 @@ Changes
 - Changed opts.isomethod default to be 'Matlab' instead of 'Python'
 
 Features
-- Added
+- Added Test_TreeAlgorithms.m which compares the number of unique, feasible graphs generated using two different generation methods
