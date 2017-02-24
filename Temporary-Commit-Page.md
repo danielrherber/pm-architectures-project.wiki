@@ -1,13 +1,10 @@
 See commit message for fixes, changes, and new features. Thanks!
 
 Fixes
-- Fixed R and P inputs to allow either column or row vectors
-- Fixed opts.algorithm default to be 'tree_v1' instead of unpublished 'tree_v4'
+- Fixed
 
 Changes
-- Changed readme_image to .svg
-- Changed opts.isomethod default to be 'Matlab' instead of 'Python'
+- Changed
 
 Features
-- Added Test_TreeAlgorithms.m which compares the number of unique, feasible graphs generated using two different generation methods
-- Added an option to toggle saving the graphs to disk (opts.save)
+- Added
