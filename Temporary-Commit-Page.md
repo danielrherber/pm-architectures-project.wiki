@@ -10,3 +10,4 @@ Changes
 
 Features
 - Added Test_TreeAlgorithms.m which compares the number of unique, feasible graphs generated using two different generation methods
+- Added an option to toggle saving the graphs to disk (opts.save)
