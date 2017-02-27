@@ -4,7 +4,7 @@ Fixes
 - Fixed
 
 Changes
-- Changed
+- Changed how the timers worked. More information is now displayed including total time (generate + iso).
 
 Features
 - Added
