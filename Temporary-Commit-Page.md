@@ -4,7 +4,9 @@ Fixes
 - Fixed
 
 Changes
-- Changed
+- Changed NSC.necessary to NSC.M
+- Removed NSC.self as it was not a proper NSC
+- Changed the ordering of the indices in CreateBMatrix
 
 Features
-- Added
+- Added nsc folder and moved some relevant functions
