@@ -11,6 +11,7 @@ Changes
   - Changed ExpandPossibleAdj.m (updated the loops enhancement)
   - Changed TreeEnumerateCreatev8.m (updated multi-edges enhancement)
   - Changed TreeEnumerateGather.m (changed NSC.flag.Cflag to NSC.counts as input to tree_v8)
+- Randomized the ordering of the subcatalogs in GenerateWithSubcatalogs.m
 - Removed ConvertGraphs2Cell
 
 Features
