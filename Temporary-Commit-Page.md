@@ -6,11 +6,11 @@ Fixes
 - Fixed percentage complete display in iso-checking functions (rounding the percentage now)
 
 Changes
-- Changed
+- Changed plotDesignMatlab to show number of connections when multi-edges are present (and added a test)
+- Changed MyColorValues (more colors added and many existing colors were changed)
+- Changed install script to be consistent with MFX Submission Install Utilities (https://github.com/danielrherber/mfx-submission-install-utilities)
 - Removed ConvertGraphs2Cell (wasn't actually removed in the previous commit)
 - Moved ReorderCRP.m and GeneratePortsGraph.m to /nsc folder
-- Changed install script to be consistent with MFX Submission Install Utilities (https://github.com/danielrherber/mfx-submission-install-utilities)
-- Changed plotDesignMatlab to show number of connections when multi-edges are present
 
 Features
 - Added
