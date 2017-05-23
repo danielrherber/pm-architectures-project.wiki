@@ -10,5 +10,5 @@ Changes
 Features
 - Added opts.subcatalogfun for custom filtering of subcatalogs (see GenerateWithSubcatalogs and DefaultOpts)
 - Added win64 mex versions for tree_v1 and tree_v8
-  - Initial tests indicate up to x10 performance increase
+  - Initial tests indicate up to x6 performance increase
   - Cannot print the current amount of graphs generated
