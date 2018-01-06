@@ -1,11 +1,11 @@
 See commit message for fixes, changes, and new features. Thanks!
 
 Fixes
-- Fixed 
+- Fixed
 
 Changes
-- Changed
+- Changed the comments in some of the examples
 
 Features
-- Added
+- Added technical report reference to /structured README.md
 
