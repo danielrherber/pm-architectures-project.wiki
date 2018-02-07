@@ -11,6 +11,12 @@ The major fixes, changes, and features include:
 - Fixed a bug that occurred with r2015b with the circshift command in TreeEnumerateCreatev8 (fdcd683)
 - Fixed issue in RemovedColoredIsosPython where two colored listed where reported as different but were actually the same (3e37761)
 - Fixed issue in GenerateWithSubcatalogs where an error occurs when no feasible graphs were found (it now returns an empty value) (3e37761)
+- Fixed bug in plotDesign (76b6f9d)
+- Fixed bug in RemovedStranded where NSC.M and NSC.counts were not updated (76b6f9d)
+- Fixed bug in ExpandPossibleAdj where the diagonal logical was NOR instead of NAND (76b6f9d)
+- Fixed bug in GenerateFeasibleGraphs where ports.NSC.counts was used instead of pp.NSC.counts (76b6f9d)
+- Fixed bug in CreateBMatrix where loops enhancement was used and input matrix was made symmetric (76b6f9d)
+- Fixed bug in GenerateWithSubcatalogs where flags were not properly updated (76b6f9d)
 
 **Changes**
 - Changed the code structure in /structured. Reduced the number of functions and made it easier to maintain (f249f35)
@@ -19,6 +25,8 @@ The major fixes, changes, and features include:
 - Changed plotTreeEnumerate.m for the new inputs and updated style (633f778)
 - Changed TreeEnumerateCreatev1Analysis.m for the new inputs (633f778)
 - Changed the outputs from RemovedColoredIsosPython and RemovedColoredIsosMatlab to be the same (removed method-specific fields) (3e37761)
+- Changed both tree algorithms to no longer check the length of E2 when saving (it should always be the correct length if it reaches the if statement) (76b6f9d)
+- Changed RemovedColoredIsosPython to be slightly more efficient (76b6f9d)
 
 **Features**
 - Added ability to define structured components with NSC.S in UniqueUsefulGraphs.m (f249f35)
@@ -29,5 +37,7 @@ The major fixes, changes, and features include:
 - Added TreeEnumerateCreatev8Analysis.m (633f778)
 - Added documentation for installing python and igraph on Mac and Linux systems (fdcd683)
 - Added consistent ordering to the outputted graphs. If C was initially [B,C,A], then the labels will always be in this order regardless of the sorting done with ReorderCRP. Changes in ReorderCRP, GenerateFeasibleGraphs, and any file that calls GenerateFeasibleGraphs. See Test_ConsistentOrdering. (3e37761)
-
-
+- Added parallelization of python isomorphism checking method! (only utilized with subcatalogs at the moment) (76b6f9d)
+- Added line-connectivity constraint checks (76b6f9d)
+- Added ParallelToggle function to create the proper parallel pool for the project (also added to DefaultOpts) (76b6f9d)
+- Added new implementation of the suspension example in MD-16-1635 (much faster than previous example) (76b6f9d)
