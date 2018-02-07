@@ -35,7 +35,7 @@ The major fixes, changes, and features include:
 - Added additional simple checks to RemovedColoredIsosMatlab.m (and Python). A large reduction in isomorphism checking time in some cases. (f249f35)
 - Added Structured components patch (cb4c1f1)
 - Added TreeEnumerateCreatev8Analysis.m (633f778)
-- Added documentation for installing python and igraph on Mac and Linux systems (fdcd683)
+X - Added documentation for installing python and igraph on Mac and Linux systems (fdcd683)
 - Added consistent ordering to the outputted graphs. If C was initially [B,C,A], then the labels will always be in this order regardless of the sorting done with ReorderCRP. Changes in ReorderCRP, GenerateFeasibleGraphs, and any file that calls GenerateFeasibleGraphs. See Test_ConsistentOrdering. (3e37761)
 - Added parallelization of python isomorphism checking method! (only utilized with subcatalogs at the moment) (76b6f9d)
 - Added line-connectivity constraint checks (76b6f9d)
