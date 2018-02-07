@@ -13,7 +13,7 @@ Features
 
 
 **Fixes**
-- Fixed some formatting in DefaultNSC.m and DefaultOpts.m (f249f35) (7d8c14d)
+- Fixed some formatting in DefaultNSC.m and DefaultOpts.m (f249f35)
 - Fixed comments in many of the files in /structured (f249f35)
 - Fixed Structured_ShrinkLabel.m to handle more varied labels (f249f35)
 
