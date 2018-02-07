@@ -1,3 +1,5 @@
+Structured Components Release v3.0
+
 This release includes the ability to enumerate problems where the graphs of interest contain structured components. The release is based on commit XXXXXX.
 
 The major fixes, changes, and features include:
