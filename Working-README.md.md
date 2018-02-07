@@ -9,8 +9,7 @@ The major fixes, changes, and features include:
 - Fixed bugs in plotDesign.m, RemovedStranded.m, ExpandPossibleAdj.m, GenerateFeasibleGraphs.m, CreateBMatrix.m, and GenerateWithSubcatalogs.m (76b6f9d)
 
 **Changes**
-- Changed plotTreeEnumerate.m for the new inputs and updated style (633f778)
-- Changed TreeEnumerateCreatev1Analysis.m for the new inputs (633f778)
+- Changed plotTreeEnumerate.m and TreeEnumerateCreatev1Analysis.m or the new inputs and updated style (633f778)
 - Changed the outputs from RemovedColoredIsosPython and RemovedColoredIsosMatlab to be the same (removed method-specific fields) (3e37761)
 
 **Features**
