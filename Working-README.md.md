@@ -4,14 +4,9 @@ The major fixes, changes, and features include:
 
 **Fixes**
 - Fixed a bug that occurred with r2015b with the circshift command in TreeEnumerateCreatev8 (fdcd683)
-- Fixed issue in RemovedColoredIsosPython where two colored listed where reported as different but were actually the same (3e37761)
+- Fixed issue in RemovedColoredIsosPython where two colored listed were reported as different but were actually the same (3e37761)
 - Fixed issue in GenerateWithSubcatalogs where an error occurs when no feasible graphs were found (it now returns an empty value) (3e37761)
-- Fixed bug in plotDesign (76b6f9d)
-- Fixed bug in RemovedStranded where NSC.M and NSC.counts were not updated (76b6f9d)
-- Fixed bug in ExpandPossibleAdj where the diagonal logical was NOR instead of NAND (76b6f9d)
-- Fixed bug in GenerateFeasibleGraphs where ports.NSC.counts was used instead of pp.NSC.counts (76b6f9d)
-- Fixed bug in CreateBMatrix where loops enhancement was used and input matrix was made symmetric (76b6f9d)
-- Fixed bug in GenerateWithSubcatalogs where flags were not properly updated (76b6f9d)
+- Fixed bugs in plotDesign.m, RemovedStranded.m, ExpandPossibleAdj.m, GenerateFeasibleGraphs.m, CreateBMatrix.m, and GenerateWithSubcatalogs.m (76b6f9d)
 
 **Changes**
 - Changed the code structure in /structured. Reduced the number of functions and made it easier to maintain (f249f35)
@@ -32,6 +27,12 @@ The major fixes, changes, and features include:
 - Added new implementation of the suspension example in MD-16-1635 (much faster than previous example) (76b6f9d)
 
 
+X - Fixed bug in plotDesign (76b6f9d)
+X - Fixed bug in RemovedStranded where NSC.M and NSC.counts were not updated (76b6f9d)
+X - Fixed bug in ExpandPossibleAdj where the diagonal logical was NOR instead of NAND (76b6f9d)
+X - Fixed bug in GenerateFeasibleGraphs where ports.NSC.counts was used instead of pp.NSC.counts (76b6f9d)
+X - Fixed bug in CreateBMatrix where loops enhancement was used and input matrix was made symmetric (76b6f9d)
+X - Fixed bug in GenerateWithSubcatalogs where flags were not properly updated (76b6f9d)
 X - Fixed some formatting in DefaultNSC.m and DefaultOpts.m (f249f35)
 X - Fixed comments in many of the files in /structured (f249f35)
 X - Fixed Structured_ShrinkLabel.m to handle more varied labels (f249f35)
