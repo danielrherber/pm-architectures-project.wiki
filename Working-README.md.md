@@ -9,9 +9,6 @@ The major fixes, changes, and features include:
 - Fixed bugs in plotDesign.m, RemovedStranded.m, ExpandPossibleAdj.m, GenerateFeasibleGraphs.m, CreateBMatrix.m, and GenerateWithSubcatalogs.m (76b6f9d)
 
 **Changes**
-- Changed the code structure in /structured. Reduced the number of functions and made it easier to maintain (f249f35)
-- Changed Structured_DefaultOpts.m so that opts.structured.simplecheck is never used due to bugs in the simple check implementation (f249f35)
-- Changed parts of the main README.md (633f778)
 - Changed plotTreeEnumerate.m for the new inputs and updated style (633f778)
 - Changed TreeEnumerateCreatev1Analysis.m for the new inputs (633f778)
 - Changed the outputs from RemovedColoredIsosPython and RemovedColoredIsosMatlab to be the same (removed method-specific fields) (3e37761)
@@ -27,6 +24,9 @@ The major fixes, changes, and features include:
 - Added new implementation of the suspension example in MD-16-1635 (much faster than previous example) (76b6f9d)
 
 
+X - Changed the code structure in /structured. Reduced the number of functions and made it easier to maintain (f249f35)
+X - Changed Structured_DefaultOpts.m so that opts.structured.simplecheck is never used due to bugs in the simple check implementation (f249f35)
+X - Changed parts of the main README.md (633f778)
 X - Fixed bug in plotDesign (76b6f9d)
 X - Fixed bug in RemovedStranded where NSC.M and NSC.counts were not updated (76b6f9d)
 X - Fixed bug in ExpandPossibleAdj where the diagonal logical was NOR instead of NAND (76b6f9d)
