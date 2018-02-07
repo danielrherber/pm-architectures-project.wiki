@@ -1,8 +1,6 @@
 Structured Components Release v3.0
 
-This release includes the ability to enumerate problems where the graphs of interest contain [structured components](https://github.com/danielrherber/pm-architectures-project/blob/master/src/structured/README.md). The release is based on commit XXXXXX.
-
-The major fixes, changes, and features include:
+This release includes the ability to enumerate problems where the graphs of interest contain [structured components](https://github.com/danielrherber/pm-architectures-project/blob/master/src/structured/README.md). The release is based on commit 316d23c.
 
 **Fixes**
 - Fixed bug in TreeEnumerateCreatev8 that occurred when using r2015b with the circshift command (fdcd683)
