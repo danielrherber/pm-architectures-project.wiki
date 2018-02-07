@@ -2,16 +2,6 @@ This release includes XXXX. The release is based on commit XXXXXX.
 
 The major fixes, changes, and features include:
 
-Fixes
-- A
-
-Changes
-- B
-
-Features
-- C
-
-
 **Fixes**
 - Fixed some formatting in DefaultNSC.m and DefaultOpts.m (f249f35)
 - Fixed comments in many of the files in /structured (f249f35)
@@ -26,3 +16,4 @@ Features
 - Added ex_Structured_Example1.m as a simple example with structured components (f249f35)
 - Added README.md file for /structured folder (f249f35)
 - Added additional simple checks to RemovedColoredIsosMatlab.m (and Python). A large reduction in isomorphism checking time in some cases. (f249f35)
+- Added Structured components patch (cb4c1f1)
