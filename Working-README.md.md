@@ -1,4 +1,4 @@
-This release includes XXXX. The release is based on commit XXXXXX.
+This release includes the ability to enumerate problems where the graphs of interest contain structured components. The release is based on commit XXXXXX.
 
 The major fixes, changes, and features include:
 
