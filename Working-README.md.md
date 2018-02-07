@@ -17,7 +17,6 @@ The major fixes, changes, and features include:
 **Features**
 - Added ability to handle graphs with structured components (cb4c1f1)
    - Added ability to define structured components with NSC.S in UniqueUsefulGraphs.m (f249f35)
-   - Added ex_Structured_Example1.m as a simple example with structured components (f249f35)
 - Added additional simple checks to RemovedColoredIsosMatlab.m (and Python). A large reduction in isomorphism checking time in some cases. (f249f35)
 - Added line-connectivity constraint checks (76b6f9d)
 - Added consistent ordering to the outputted graphs. See Test_ConsistentOrdering. (3e37761)
