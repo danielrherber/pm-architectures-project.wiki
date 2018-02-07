@@ -3,11 +3,6 @@ This release includes XXXX. The release is based on commit XXXXXX.
 The major fixes, changes, and features include:
 
 **Fixes**
-- Fixed some formatting in DefaultNSC.m and DefaultOpts.m (f249f35)
-- Fixed comments in many of the files in /structured (f249f35)
-- Fixed Structured_ShrinkLabel.m to handle more varied labels (f249f35)
-- Fixed bug in detectiso_func4.py for graphs with multiple edges (633f778)
-- Fixed ```brew link --overwrite python3``` in PythonIsoSetup.md (633f778)
 - Fixed a bug that occurred with r2015b with the circshift command in TreeEnumerateCreatev8 (fdcd683)
 - Fixed issue in RemovedColoredIsosPython where two colored listed where reported as different but were actually the same (3e37761)
 - Fixed issue in GenerateWithSubcatalogs where an error occurs when no feasible graphs were found (it now returns an empty value) (3e37761)
@@ -36,6 +31,12 @@ The major fixes, changes, and features include:
 - Added line-connectivity constraint checks (76b6f9d)
 - Added new implementation of the suspension example in MD-16-1635 (much faster than previous example) (76b6f9d)
 
+
+X - Fixed some formatting in DefaultNSC.m and DefaultOpts.m (f249f35)
+X - Fixed comments in many of the files in /structured (f249f35)
+X - Fixed Structured_ShrinkLabel.m to handle more varied labels (f249f35)
+X - Fixed bug in detectiso_func4.py for graphs with multiple edges (633f778)
+X - Fixed ```brew link --overwrite python3``` in PythonIsoSetup.md (633f778)
 X - Changed both tree algorithms to no longer check the length of E2 when saving (it should always be the correct length if it reaches the if statement) (76b6f9d)
 X - Changed RemovedColoredIsosPython to be slightly more efficient (76b6f9d)
 X - Added README.md file for /structured folder (f249f35)
