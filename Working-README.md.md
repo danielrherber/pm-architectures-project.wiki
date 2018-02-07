@@ -8,6 +8,7 @@ The major fixes, changes, and features include:
 - Fixed Structured_ShrinkLabel.m to handle more varied labels (f249f35)
 - Fixed bug in detectiso_func4.py for graphs with multiple edges (633f778)
 - Fixed ```brew link --overwrite python3``` in PythonIsoSetup.md (633f778)
+- Fixed a bug that occurred with r2015b with the circshift command in TreeEnumerateCreatev8 (fdcd683)
 
 **Changes**
 - Changed the code structure in /structured. Reduced the number of functions and made it easier to maintain (f249f35)
@@ -23,3 +24,4 @@ The major fixes, changes, and features include:
 - Added additional simple checks to RemovedColoredIsosMatlab.m (and Python). A large reduction in isomorphism checking time in some cases. (f249f35)
 - Added Structured components patch (cb4c1f1)
 - Added TreeEnumerateCreatev8Analysis.m (633f778)
+- Added documentation for installing python and igraph on Mac and Linux systems (fdcd683)
