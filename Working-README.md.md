@@ -5,9 +5,9 @@ This release includes the ability to enumerate problems where the graphs of inte
 The major fixes, changes, and features include:
 
 **Fixes**
-- Fixed a bug that occurred in r2015b with the circshift command in TreeEnumerateCreatev8 (fdcd683)
-- Fixed issue in RemovedColoredIsosPython where two colored listed were reported as different but were actually the same (3e37761)
-- Fixed issue in GenerateWithSubcatalogs where an error occurs when no feasible graphs were found (3e37761)
+- Fixed bug that occurred when using r2015b with the circshift command in TreeEnumerateCreatev8 (fdcd683)
+- Fixed bug in RemovedColoredIsosPython when two graphs were reported as different but were actually the same (3e37761)
+- Fixed bug in GenerateWithSubcatalogs when no feasible graphs were found (3e37761)
 - Fixed bugs in plotDesign.m, RemovedStranded.m, ExpandPossibleAdj.m, GenerateFeasibleGraphs.m, CreateBMatrix.m, and GenerateWithSubcatalogs.m (76b6f9d)
 - Fixed bugs in RemovedColoredIsos.m, Structured_ExpandGraphs.m, and Structured_Sort.m (316d23c)
 
