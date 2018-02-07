@@ -4,7 +4,9 @@ The major fixes, changes, and features include:
 
 Fixes
 - A
+
 Changes
 - B
+
 Features
 - C
