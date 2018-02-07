@@ -17,10 +17,12 @@ The major fixes, changes, and features include:
    - Added ability to define structured components with NSC.S in UniqueUsefulGraphs.m (f249f35)
    - Added ex_Structured_Example1.m as a simple example with structured components (f249f35)
 - Added additional simple checks to RemovedColoredIsosMatlab.m (and Python). A large reduction in isomorphism checking time in some cases. (f249f35)
+- Added line-connectivity constraint checks (76b6f9d)
 - Added consistent ordering to the outputted graphs. See Test_ConsistentOrdering. (3e37761)
 - Added parallelization of python isomorphism checking method! (only utilized with subcatalogs) (76b6f9d)
-- Added line-connectivity constraint checks (76b6f9d)
-- Added new implementation of the suspension example in MD-16-1635 (much faster than previous example) (76b6f9d)
+- Added new implementation of the suspension example in MD-16-1635 (much faster than the previous example) (76b6f9d)
+
+
 
 
 X - Changed the code structure in /structured. Reduced the number of functions and made it easier to maintain (f249f35)
