@@ -12,7 +12,7 @@ The major fixes, changes, and features include:
 - Fixed bugs in RemovedColoredIsos.m, Structured_ExpandGraphs.m, and Structured_Sort.m (316d23c)
 
 **Changes**
-- Changed plotTreeEnumerate.m and TreeEnumerateCreatev1Analysis.m or the new inputs and updated style (633f778)
+- Changed plotTreeEnumerate.m and TreeEnumerateCreatev1Analysis.m for the new inputs and updated style (633f778)
 - Changed the outputs from RemovedColoredIsosPython and RemovedColoredIsosMatlab to be the same (removed method-specific fields) (3e37761)
 
 **Features**
