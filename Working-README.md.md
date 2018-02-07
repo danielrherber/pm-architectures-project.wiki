@@ -17,8 +17,8 @@ The major fixes, changes, and features include:
 - Added ex_Structured_Example1.m as a simple example with structured components (f249f35)
 - Added additional simple checks to RemovedColoredIsosMatlab.m (and Python). A large reduction in isomorphism checking time in some cases. (f249f35)
 - Added Structured components patch (cb4c1f1)
-- Added consistent ordering to the outputted graphs. If C was initially [B,D,A], then the labels will always be in this order regardless of the sorting done with ReorderCRP. Changes in ReorderCRP, GenerateFeasibleGraphs, and any file that calls GenerateFeasibleGraphs. See Test_ConsistentOrdering. (3e37761)
-- Added parallelization of python isomorphism checking method! (only utilized with subcatalogs at the moment) (76b6f9d)
+- Added consistent ordering to the outputted graphs. See Test_ConsistentOrdering. (3e37761)
+- Added parallelization of python isomorphism checking method! (only utilized with subcatalogs) (76b6f9d)
 - Added line-connectivity constraint checks (76b6f9d)
 - Added new implementation of the suspension example in MD-16-1635 (much faster than previous example) (76b6f9d)
 
