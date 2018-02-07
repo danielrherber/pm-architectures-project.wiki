@@ -9,6 +9,7 @@ Changes
 - Changed the comments in some of the examples
 - Changed the name of Structured_PreSort.m to Structured_Sort.m
 - Changed how the Structured_OrderingAnalysis.m runs
+- Changed README with updated tech report reference and link to Tinghao's acount
 
 Features
 - Added technical report reference to /structured README.md
