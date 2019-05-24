@@ -8,5 +8,6 @@ Changes
 - Changed 
 
 Features
-- Added a root .gitignore to ignore all folders in the project named /.private (and remove redundant gitignores) and all folders named/*_figs 
+- Added a root .gitignore to ignore all folders in the project named /.private (and remove redundant gitignores) and all folders named/*_figs
+- Added some basic enumeration examples (perfect matchings, permutations)
 
