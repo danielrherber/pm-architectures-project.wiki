@@ -4,7 +4,9 @@ Fixes
 - Fixed
 
 Changes
-- Changed
+- Changed changem.m to PMA_changem.m to remove a toolbox dependency
+- Changed 
 
 Features
-- Added 
+- Added a root .gitignore to ignore all folders in the project named /.private (and remove redundant gitignores) and all folders named/*_figs 
+
