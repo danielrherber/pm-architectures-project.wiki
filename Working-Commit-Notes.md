@@ -5,7 +5,7 @@ Fixes
 
 Changes
 - Changed PMA_PortIsoFilter to retain the original ordering of the graphs (seems to help with reducing the number of isomorphism checks)
-- Changed PMA_TreeSaveGraphs to no longer require dispstat. Also, remove this from the dependencies in INSTALL_PMA_project
+- Changed PMA_TreeSaveGraphs to no longer require dispstat. Also, removed dispstat from the dependencies in INSTALL_PMA_project.
 
 Features
 - Added coder scripts to generate the mex files for different algorithms in /optional/mex/. Mex files are no longer included in the repository; they are automatically generated when INSTALL_PMA_Project is run
