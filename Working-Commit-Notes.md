@@ -1,9 +1,14 @@
- WARNING: Incomplete commit; do not use. See commit message for fixes, changes, and new features. Thanks!
+See commit message for fixes, changes, and new features. Thanks!
 
 Fixes
-- Fixed 
+- Fixed
 
 Changes
-- Changed 
-Features 
+- Changed
+
+Features
 - Added 
+
+
+
+
