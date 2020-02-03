@@ -2,6 +2,7 @@ Home
 Installation
 Roadmap
 Usage
-Usage: Command line modifiers
-Usage: Init Mode
-Usage: Tutorial Mode
+- Problem Specification (L,P,R)
+- Network Structure Constraints (NSC)
+- Options
+Output
