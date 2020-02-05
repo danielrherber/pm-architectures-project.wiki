@@ -1,15 +1,24 @@
 Add NSC description.
 
 #### `NSC.connected` - Connected Graph
-Boolean defining if the graphs must be a connected graph (true) or 
-require disconnected graphs allowed (false)
+Boolean defining if the graphs must be a [connected graph](http://mathworld.wolfram.com/ConnectedGraph.html) (true) or 
+require disconnected graphs allowed (false).
 ```
 NSC.connected = false; % [default] connected graph not required
 NSC.connected = true; % connected graph required
 ```
 
-### Self Loops
-allow self loops (replicate-wise vector)
+#### `NSC.loops` - Loops
+Scalar or appropriately-sized vector (`Nt x 1`) defining the maximum number of loops for each component type
+```
+NSC.loops = inf; % [default] no constraints on the number of loops
+NSC.loops = 1; % allow a maximum of one loop per component
+NSC.loops = 0; % no loops
+NSC.loops = inf(Nt,1); % no constraints on the number of loops
+NSC.loops = ones(Nt,1); % allow a maximum of one loop per component
+NSC.loops = zeros(Nt,1); % no loops
+NSC.loops = [0;1;2]; % no loops for L1, maximum 1 loop for L2, maximum 2 loops for L3
+```
 
 ### Simple Components
 require simple components but maybe loops (replicate-wise vector)
