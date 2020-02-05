@@ -1,10 +1,7 @@
-[Home](https://github.com/danielrherber/pm-architectures-project/wiki)
-
-[Installation]()
-
-[Usage]()
+1. [Home](https://github.com/danielrherber/pm-architectures-project/wiki)
+1. [Installation]()
+1. [Usage]()
   - [Problem Specification (L,P,R)]()
-  - [Network Structure Constraints (NSC)](https://github.com/danielrherber/pm-architectures-project/wiki/Network-Structure-Constraints-(NSC))
+  - [Network Structure Constraints (NSC)](https://github.com/danielrherber/pm-architectures-project/wiki/Network-Structure-1. 1. Constraints-(NSC))
   - [Options]()
-
-[Output]()
+1. [Output]()
