@@ -89,23 +89,34 @@ NSC.S = []; % [default] % currently broken
 ```
 
 ### Custom NSCs
+Two different types of user-defined NSC checking functions can be specified. 
 
 ***
-#### `opts.customfun` - User-Defined Graph NSC Function
- custom network structure constraint function
+#### `opts.subcatalogfun` - User-Defined Catalog NSC Checker
+A user-defined catalog-only NSC checking function can be specified. It will be applied after all subcatalogs are generated and predefined catalog-only NSCs checked. The inputs are:
+- `L` is the original label sequence
+- `Ls` is the list of all subcatalog indexed label sequences
+- `Rs` is the list of all subcatalog replicate sequences
+- `Ps` is the list of all subcatalog port sequences
+- `NSC` is the NSC structure
+- `opts` is the options structure
+
+The outputs are the `[Ls,Rs,Ps]` representing all subcatalogs that satisfy the user-defined NSCs.
+```matlab
+% none by default
+opts.subcatalogfun= @(L,Ls,Rs,Ps,NSC,opts) myCatalogNSCfunc(L,Ls,Rs,Ps,NSC,opts);
+```
+_NOTE_: this might be changed to `NSC.userCatalogNSC` in the future.
+
+***
+#### `opts.customfun` - User-Defined Graph NSC Checker
+A user-defined NSC checking function can be specified. It will be applied after all graphs are generated and predefined NSCs checked. The inputs are:
 ```matlab
 % none by default
 ```
 _NOTE_: this might be changed to `NSC.userGraphNSC` in the future.
 
-***
-#### `opts.subcatalogfun` - User-Defined Subcatalog Filter Function
-custom subcatalog filter function
-```matlab
-% none by default
-opts.subcatalogfun= @(Sub,C,R,P,NSC,opts) myCatalogNSCfunc(Sub,C,R,P,NSC,opts);
-```
-_NOTE_: this might be changed to `NSC.userCatalogNSC` in the future.
+
 
 ## List of Default Values
 ```matlab
