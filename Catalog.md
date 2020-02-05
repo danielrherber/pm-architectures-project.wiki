@@ -2,10 +2,11 @@ Add content
 
 
 #### `L` - Label Sequence
-Text
+Label sequence (encoded as a cell array) representing `Nt` component types. Each label can be between 1-8 alphabetical characters and is case insensitive.
 ```matlab
 L
 ```
+_NOTE_: The cell array must not contain any numbers.
 
 ***
 #### `P.min` & `P.max` - Port Sequence Bounds
