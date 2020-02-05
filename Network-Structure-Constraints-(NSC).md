@@ -7,8 +7,7 @@ Below, the number of component types `Nt` is defined by `Nt = numel(L)`.
 ## Predefined NSCs
 
 #### `NSC.connected` - Connected Graph
-Boolean defining if the graphs must be a [connected graph](http://mathworld.wolfram.com/ConnectedGraph.html) (true) or 
-require disconnected graphs allowed (false).
+Boolean defining if the graphs must be a [connected graph](http://mathworld.wolfram.com/ConnectedGraph.html) (true) or disconnected graphs allowed (false).
 ```matlab
 NSC.connected = false; % [default] connected graph not required
 NSC.connected = true; % connected graph required
@@ -118,8 +117,6 @@ The outputs are the same `[pp,A,feasibleFlag]` where all outputs may be modified
 opts.customfun= @(pp,A,feasibleFlag) myGraphNSCfunc(pp,A,feasibleFlag);
 ```
 _NOTE_: this might be changed to `NSC.userGraphNSC` in the future.
-
-
 
 ## List of Default Values
 ```matlab
