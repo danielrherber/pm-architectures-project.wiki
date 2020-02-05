@@ -9,7 +9,7 @@ NSC.connected = true; % connected graph required
 ```
 
 #### `NSC.loops` - Loops
-Scalar or appropriately-sized vector (`Nt x 1`) defining the maximum number of loops for each component type
+Scalar or appropriately-sized vector (`Nt x 1`) defining the maximum number of [loops](http://mathworld.wolfram.com/GraphLoop.html) for each component type
 ```
 NSC.loops = inf; % [default] no constraints on the number of loops
 NSC.loops = 1; % allow a maximum of one loop per component
@@ -20,9 +20,15 @@ NSC.loops = zeros(Nt,1); % no loops
 NSC.loops = [0;1;2]; % no loops for L1, maximum 1 loop for L2, maximum 2 loops for L3
 ```
 
-### Simple Components
-require simple components but maybe loops (replicate-wise vector)
-NSC.simple
+#### `NSC.simple` - Simple Components
+Scalar or appropriately-sized vector (`Nt x 1`) defining if [multiedges](http://mathworld.wolfram.com/MultipleEdge.html) are allowed for each component type.
+```
+NSC.simple = 0; % [default] multiedges allowed
+NSC.simple = 1; % no multiedges
+NSC.simple = zeros(Nt,1); % multiedges allowed
+NSC.simple = ones(Nt,1); % no multiedges (but maybe loops)
+NSC.simple = [1;0;1]; % multiedges allowed on L1 and L3 but not L2
+```
 
 ### Reduced potential adjacency matrix
 NSC.A
