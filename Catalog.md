@@ -32,17 +32,22 @@ R.min = [3 2 1]; R.min = R.min; % 3 replicates for L1, 2 replicates for L1, 1 re
 R.min = [0 1]; R.max = [1 4]; % 0-1 replicates for L1 and 1-4 replicates for L2
 ```
 
-### Examples
+## Examples
+
+#### Example 1
 ```matlab
 L = {'R','G','B'}; % labels
-P.min = [1 2 3]; P.min = P.max; % ports
-R.min = [3 2 1]; R.min = R.min; % replicates
+P.min = [1 2 3]; P.max = P.max; % ports
+R.min = [3 2 1]; R.max = R.min; % replicates
 ```
+Only 1 subcatalogs visualized below.
 
-
+***
+#### Example 2
 ```matlab
 L = {'A'}; % labels
-P.min = 2; P.min = 3; % ports
-R.min = 2; R.min = 3; % replicates
+P.min = 2; P.max = 3; % ports
+R.min = 2; R.max = 3; % replicates
 ```
+7 subcatalogs all visualized below (note that only 4 have at least one feasible graph).
 
