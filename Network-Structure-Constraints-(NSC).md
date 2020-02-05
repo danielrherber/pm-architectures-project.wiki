@@ -1,14 +1,11 @@
-## Network Structure Constraints
-
 A graph is said to be feasible if it satisfies all network structure constraints (NSCs). This page lists all available predefined NSCs and how to specify custom NSC checking functions. Many of the predefined NSCs are used during graph generation to improve the efficiency of the generation process (so should be used instead of a custom NSC checking function if applicable).
 
 A specific problem's NSCs are parsed, data type and error checked, and assigned required default values in [PMA_DefaultNSC.m](https://github.com/danielrherber/pm-architectures-project/blob/master/src/PMA_DefaultNSC.m).
 
 Below, the number of component types `Nt` is defined by `Nt = numel(L)`.
 
-### Predefined NSCs
+## Predefined NSCs
 
-***
 #### `NSC.connected` - Connected Graph
 Boolean defining if the graphs must be a [connected graph](http://mathworld.wolfram.com/ConnectedGraph.html) (true) or 
 require disconnected graphs allowed (false).
@@ -85,10 +82,10 @@ _NOTE_: this might be changed to `NSC.Np` in the future.
 #### `NSC.S` - Structured Components
 _NOTE: currently broken._
 ```matlab
-NSC.S = []; % [default] % currently broken
+NSC.S = []; % [default] currently broken
 ```
 
-### Custom NSCs
+## Custom NSCs
 Two different types of user-defined NSC checking functions can be specified. 
 
 ***
@@ -111,8 +108,14 @@ _NOTE_: this might be changed to `NSC.userCatalogNSC` in the future.
 ***
 #### `opts.customfun` - User-Defined Graph NSC Checker
 A user-defined NSC checking function can be specified. It will be applied after all graphs are generated and predefined NSCs checked. The inputs are:
+- `pp` is the information structure for the current graph (such as labels)
+- `A` is the adjacency matrix
+- `feasibleFlag` denotes if the current graph is still feasible
+
+The outputs are the same `[pp,A,feasibleFlag]` where all outputs may be modified as needed in the user function.
 ```matlab
 % none by default
+opts.customfun= @(pp,A,feasibleFlag) myGraphNSCfunc(pp,A,feasibleFlag);
 ```
 _NOTE_: this might be changed to `NSC.userGraphNSC` in the future.
 
@@ -127,8 +130,8 @@ NSC.A = ones(Nt); % [default] all connections are allowed
 NSC.Bind = []; % [default] no line-connectivity constraints
 NSC.bounds.Nr = [0 inf]; % [default] no replicate bound constraints
 NSC.bounds.Np = [0 inf]; % [default] no port bound constraints
-NSC.S = []; % [default] % currently broken
-% opts.customfun = []; % none by default
-% opts.subcatalogfun = []; % none by default
+NSC.S = []; % [default] currently broken
+% opts.customfun = @(pp,A,feasibleFlag) myGraphNSCfunc(pp,A,feasibleFlag); % none by default
+% opts.subcatalogfun = @(L,Ls,Rs,Ps,NSC,opts) myCatalogNSCfunc(L,Ls,Rs,Ps,NSC,opts); % none by default
 ```
 
