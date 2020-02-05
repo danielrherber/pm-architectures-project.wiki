@@ -33,11 +33,14 @@ NSC.simple = [1;0;1]; % multiedges allowed on L1 and L3 but not L2
 ### Reduced potential adjacency matrix
 NSC.A
 
-### Replicate Bounds
-NSC.bounds.Nr
+#### `NSC.bounds.Nr` - Replicate Bounds
+Two element vector defining upper and lower bounds on the total number of replicates (vertices) in each catalog.
+```
+NSC.bounds.Nr = [0 inf]; % [default] no constraints
+NSC.bounds.Nr = [2 4]; % between 2 and 4 replicates (vertices)
+```
 
-### Port Bounds
-NSC.bounds.Np
+#### `NSC.bounds.Np` - Port Bounds
 
-### structured components boolean vector
-NSC.S = [];
+
+#### `NSC.S` - structured components boolean vector
