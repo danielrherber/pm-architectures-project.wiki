@@ -18,7 +18,7 @@ Collection of two sequences (encoded as numeric vectors with `Nt` elements) that
 ```matlab
 P.min = 2; P.max = 2; % Nt = 1 and 2 ports for all L1
 P.min = ones(Nt,1); P.max = P.min; % 1 port for all Nt component types
-P.min = [1 2 3]; P.min = P.min; % 1 port for L1, 2 ports for L2, and 3 ports for L3
+P.min = [1 2 3]; P.max = P.min; % 1 port for L1, 2 ports for L2, and 3 ports for L3
 P.min = [1 3]; P.max = [1 6]; % 1 port for L1 and 3-6 ports for L2
 ```
 
@@ -28,7 +28,7 @@ Collection of two sequences (encoded as numeric vectors with `Nt` elements) that
 ```matlab
 R.min = 3; R.max = 3; % 3 replicates for L1
 R.min = ones(Nt,1); R.max = R.min; % 1 replicate for all Nt component types
-R.min = [3 2 1]; R.min = R.min; % 3 replicates for L1, 2 replicates for L1, 1 replicate for L3
+R.min = [3 2 1]; R.max = R.min; % 3 replicates for L1, 2 replicates for L1, 1 replicate for L3
 R.min = [0 1]; R.max = [1 4]; % 0-1 replicates for L1 and 1-4 replicates for L2
 ```
 
