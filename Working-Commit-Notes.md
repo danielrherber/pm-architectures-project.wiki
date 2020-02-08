@@ -10,6 +10,8 @@ Changes
   - NSC.bounds.Np -> NSC.Np
   - NSC.Bind -> NSC.lineTriple
   - NSC.A -> NSC.directA
+  - opts.subcatalogfun -> NSC.userCatalogNSC
+  - opts.customfun -> NSC.userGraphNSC
 - Improved PMAex_md161635_suspensionConstraints.m
 
 Features
