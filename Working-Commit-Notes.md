@@ -1,10 +1,17 @@
 See commit message for fixes, changes, and new features. Thanks!
 
 Fixes
-- Fixed 
+- Fixed bug in INSTALL_PMA_project.m by readding contents after file deletion (assert.m)
+- Fixed bug in PMA_GenerateWithSubcatalogs.m when a component type have replicates with different number of ports and the line-connectivity constraints where not update correctly (see PMA_ExtractLineConstraints.m for correct implementation)
 
 Changes
-- Changed 
+- Changed the names of some of the NSC fields
+  - NSC.bounds.Nr -> NSC.Nr
+  - NSC.bounds.Np -> NSC.Np
+  - NSC.Bind -> NSC.lineTriple
+  - NSC.A -> NSC.directA
+- Improved PMAex_md161635_suspensionConstraints.m
 
 Features
-- Added 
+- Added PMA_Check4PathWithIntermediate.m which checks if there exists a path between a defined start and end node that contains a specified intermediate node
+- Added optional randomizer to the ordering of the graphs in the plot function (use opts.plots.randomize = true)
