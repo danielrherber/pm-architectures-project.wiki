@@ -99,7 +99,6 @@ The outputs are the `[Ls,Rs,Ps]` representing all subcatalogs that satisfy the u
 NSC.userCatalogNSC = []; % empty by default
 NSC.userCatalogNSC = @(L,Ls,Rs,Ps,NSC,opts) myCatalogNSCfunc(L,Ls,Rs,Ps,NSC,opts);
 ```
-_NOTE_: this might be changed to `NSC.userCatalogNSC` in the future.
 
 ***
 #### `NSC.userGraphNSC` - User-Defined Graph NSC Checker
@@ -119,12 +118,12 @@ NSC.userGraphNSC = @(pp,A,feasibleFlag) myGraphNSCfunc(pp,A,feasibleFlag);
 NSC.connected = false; % [default] connected graph not required
 NSC.loops = inf; % [default] no constraints on the number of loops
 NSC.simple = 0; % [default] multiedges allowed
-NSC.A = ones(Nt); % [default] all connections are allowed
+NSC.directA = ones(Nt); % [default] all connections are allowed
 NSC.Bind = []; % [default] no line-connectivity constraints
-NSC.bounds.Nr = [0 inf]; % [default] no replicate bound constraints
-NSC.bounds.Np = [0 inf]; % [default] no port bound constraints
+NSC.Nr = [0 inf]; % [default] no replicate bound constraints
+NSC.Np = [0 inf]; % [default] no port bound constraints
 NSC.S = []; % [default] currently broken
-% opts.customfun = @(pp,A,feasibleFlag) myGraphNSCfunc(pp,A,feasibleFlag); % none by default
-% opts.subcatalogfun = @(L,Ls,Rs,Ps,NSC,opts) myCatalogNSCfunc(L,Ls,Rs,Ps,NSC,opts); % none by default
+% NSC.userCatalogNSC = @(L,Ls,Rs,Ps,NSC,opts) myCatalogNSCfunc(L,Ls,Rs,Ps,NSC,opts); % none by default
+% NSC.userGraphNSC = @(pp,A,feasibleFlag) myGraphNSCfunc(pp,A,feasibleFlag); % none by default
 ```
 
