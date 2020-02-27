@@ -1,22 +1,19 @@
 See commit message for fixes, changes, and new features. Thanks!
 
 Fixes
-- Fixed bug in INSTALL_PMA_project.m by readding contents after file deletion (assert.m)
-- Fixed bug in PMA_GenerateWithSubcatalogs.m when a component type have replicates with different number of ports and the line-connectivity constraints where not update correctly (see PMA_ExtractLineConstraints.m for correct implementation)
-- Fixed a bug in PMA_ParallelToggle.m where the pool was recreated when it should not have been
+- Fixed bug in the analysis version of BFS enumeration algorithms where a variable value was being overwritten
+- Fixed bug in INSTALL_PMA_project.m and README.md (small filename issue)
+- Fixed bug in PMA_SortAsPerfectMatching.m where the data type was too small (int8 -> int16). However, some previous (old) examples run out of memory
 
 Changes
-- Changed the names of some of the NSC fields
-  - NSC.bounds.Nr -> NSC.Nr
-  - NSC.bounds.Np -> NSC.Np
-  - NSC.Bind -> NSC.lineTriple
-  - NSC.A -> NSC.directA
-  - opts.subcatalogfun -> NSC.userCatalogNSC
-  - opts.customfun -> NSC.userGraphNSC
-- Improved PMAex_md161635_suspensionConstraints.m
+- Split up PMA_ConnectedSubcatalogFilters.m into PMA_SimpleGraphFilter.m and PMA_TreeFilter.m because the subcatalog checks can be applied to different cases (connected vs. nonconnected simple graphs)
+- Changed elements of the plot style in PMA_PlotTreeEnumerate.m 
+- Removed triangles graph invariant because it was slow and not very helpful (see label-shifted spectrum below)
 
 Features
-- Added initial implementation of tree_v12DFS. Utilizes NSC.multiedgeA to limit the number of multiedges and loops during the graph generation process.
-- Added optional randomizer to the ordering of the graphs in the plot function (use opts.plots.randomize = true)
-- Added PMA_Check4PathWithIntermediate.m which checks if there exists a path between a defined start and end node that contains a specified intermediate node
-- Added A108246, A134818, and A289158 to /examples/oeis/
+- Added PMA_SubcatalogEnumerationAlg_v2.m which allows for linear penalty and linear satisfaction constraints to be specified (see PMA_TEST_SubcatalogConstraints.m for a test function)
+- Added label-shifted spectrum graph invariant check to PMA_RemoveIsoLabeledGraphs.m. In most cases, this filters out all unnecessary graph isomorphism checks and substantially reduces overall computation time
+- Added in code to help with counting the number of generated and feasible graphs in PMA_GenerateFeasibleGraphs.m
+- Added an optional subcatalog check for the existence of a bipartite graph in PMA_BipartiteSubcatalogFilters.m
+- Added PMA_TreeAnalysis.m to help with the standardization of the analysis version of the enumeration algorithms
+- Added OEIS examples A001190 and A008277
