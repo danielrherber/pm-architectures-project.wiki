@@ -1,10 +1,10 @@
 See commit message for fixes, changes, and new features. Thanks!
 
 Fixes
-- Fixed 
+- Fixed
 
 Changes
-- Changed  unique
+- Changed 
 
 Features
-- Added
+- Added 
