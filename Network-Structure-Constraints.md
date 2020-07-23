@@ -52,8 +52,8 @@ NSC.directA = [0,1;1,0]; % L1-L2 connections allowed but not L1-L1 or L2-L2
 #### `NSC.lineTriple` - Line-Connectivity Constraints
 Matrix of size `n x 3` where `n` is the number of line-connectivity constraints. Each row is a triple of integers [#1,#2,#3] corresponding to component types in `L` and is interpreted as: if L(1) and L(2) are connected, don't ever connect L(2) to L(3).
 ```matlab
-NSC.lineTriple= []; % [default] no line-connectivity constraints
-NSC.lineTriple= [1,2,3]; % if L1 and L2 are connected, don't ever connect L2 to L3.
+NSC.lineTriple = []; % [default] no line-connectivity constraints
+NSC.lineTriple = [1,2,3]; % if L1 and L2 are connected, don't ever connect L2 to L3.
 NSC.lineTriple(2,:) = [3,2,3]; % 2nd constraint; if L3 and L2 are connected, don't ever connect L2 to another L3.
 ```
 
@@ -118,7 +118,7 @@ NSC.connected = false; % [default] connected graph not required
 NSC.loops = inf; % [default] no constraints on the number of loops
 NSC.simple = 0; % [default] multiedges allowed
 NSC.directA = ones(Nt); % [default] all connections are allowed
-NSC.lineTriple= []; % [default] no line-connectivity constraints
+NSC.lineTriple = []; % [default] no line-connectivity constraints
 NSC.Nr = [0 inf]; % [default] no replicate bound constraints
 NSC.Np = [0 inf]; % [default] no port bound constraints
 NSC.S = []; % [default] currently broken
