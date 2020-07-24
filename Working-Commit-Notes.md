@@ -12,7 +12,4 @@ Changes
 - Changed 
 
 Features
-- Added 
-
-To Do
-- Add patterns examples to folder
+- Added patterns examples in \examples\patterns
