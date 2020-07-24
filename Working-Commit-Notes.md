@@ -1,10 +1,10 @@
 See commit message for fixes, changes, and new features. Thanks!
 
 Fixes
-- Fixed [need to] README image
-- Update references [need to] including new IDETC paper and Suspensions JMD.
+- Fixed main README image
 
 Changes
+- Updated references in main README, including the additional of the new IDETC 2020 paper describing many enhancements
 - Changed 
 
 Features
