@@ -12,3 +12,7 @@ Changes
 
 Features
 - Added 
+
+To Do
+- Update file names for suspension example and IDETC folder
+- Add patterns examples to folder
