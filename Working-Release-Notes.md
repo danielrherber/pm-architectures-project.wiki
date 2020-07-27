@@ -4,13 +4,13 @@ This release includes . The release is based on commit .
 
 - Added many OEIS examples with a standardized method for evaluating them (41f5429, 8d74a09, 085aab7, b1bcedd, 5091d6b, 58151e1)
 - New plotting features
-  - Added color library feature in PMA_LabelColors.m (bea0de7)
+  - Added color library feature in PMA_LabelColors.m (bea0de7) and custom coloring function (41f5429)
 
 
 - Major improvements, fixes, and additional features to the labeled graph isomorphism checking methods
   - Additional simple checks and improved implementations (b4a6f7e, 79a97bc, 085aab7, 034b843)
   - Added ```py-networkx``` option but is not generally faster than ```py-igraph``` (1c84354)
-  - Fixed issue with checking isomorphisms for labeled multigraphs (1c84354)
+  - Fixed issue with checking isomorphisms for labeled multigraphs (1c84354, 41f5429)
 
 
 
@@ -80,9 +80,6 @@ This release includes . The release is based on commit .
   - Combined matlab and python versions (but legacy calls are still possible)
   - Combined PMA_IsoBFS.m with PMA_RemoveIsoLabeledGraphs.m
   - Many additional simple checks in PMA_RemoveIsoLabeledGraphs.m that improve execution time
-- (1c84354) Removed extra white space in a number of files
-- 74c8524) Changed the plot style in PMA_PlotTreeEnumerate.m
-- 74c8524) Cleaned up some of the functions in /tests/
 - (6d57b60) Changed PMA_CheckNSCFeasibility.m to be slightly more efficient
 - (6d57b60) Changed how NSC.loops works (you now can specify if loops are allowed or not without it being overwritten in PMA_ExpandPossibleAdj.m)
 - (6d57b60) Changed NSC.counts -> NSC.simple
@@ -110,13 +107,11 @@ This release includes . The release is based on commit .
 - (5091d6b) Changed implementation of PMA_SubcatalogEnumerationAlg_v2.m to be faster
 - (5091d6b) Changed implementation of PMA_RemoveIsoLabeledGraphs.m to precompute graph invariant comparisons using unique
 - (58151e1) Changed PMA_UniqueFeasibleGraphs.m to return opts as the second output
-- (58151e1) Updated PythonIsoSetup.md
 - (58151e1) Minor improvements to PMAex_md161635_suspensionConstraints.m
 - (a9149cb) Updated main README
   - Updated references, including the new IDETC 2020 paper describing many enhancements
   - Added links for the dependencies
   - Fixed image
-- (a9149cb) Updated file names for some of the idetc201660212 and md161635 examples
 - (a9149cb) Improved the case when a subcatalog has zero ports (tests indicate 2.4x improvement)
 - (b780435) Changed formatting, indentation, and trailing spaces in many files
 - (b780435) Updated structured graph code
@@ -125,7 +120,6 @@ This release includes . The release is based on commit .
   - Enabled better parallel computing and a display function in PMA_STRUCT_UniqueUsefulGraphs.m
 
 **Features**
-- (b4a6f7e) Added more simple checks to RemovedColoredIsosPython.m (two isomorphic graphs must have the same degree and triangle distributions). Potentially will include more simple checks.
   - Using ex_md161635_CaseStudy2 with python iso checking: new = 0.20 s vs. v8_mex = 0.85 s; 4.3x improvement!
 - (b4a6f7e) Added TreeEnumerateCreatev10.m which is a breadth-first search implementation of v8. This new method should be considered under development. At each level, you can optionally perform for port-type and/or full isomorphism checking (the primary motivation for using BFS). Port-type checking is enabled by default as it is faster, while the full checks are disabled as they are generally quite slow. No mex version is included as it was currently found to be slower.
   - Using the suspension example with the enhancements: v10 = 186 s vs. v8_mex = 243 s; 1.3x improvement!
@@ -134,8 +128,6 @@ This release includes . The release is based on commit .
 - (79a97bc) Added function that determines the connected components
 - (0b2e600) Added the ability to not use the sort function ReorderCRP.m
 - (b9517ad) Added stochastic versions of v1, v8, and v10 tree algorithms. Removed old implementations
-- (f5ef2b1) Added legacy function wrappers for UniqueUsefulGraphs and TreeSaveGraphs in /src/legacy/
-- (a7ac593) Added lower bound calculation from JMD paper (Eqn. 12)
 - (4dbc5b1) Added PMA_DetectCycle.m which checks if an undirected graph has a cycle (based on MFX 29438)
 - (5620d6e) Added tree_v10_mex option (seems faster in some cases but more testing is needed)
 - (bea0de7) Added a root .gitignore to ignore all folders in the project named /.private (and remove redundant gitignores) and all folders named/*_figs
@@ -160,9 +152,6 @@ This release includes . The release is based on commit .
   - Additional NSC on the subcatalogs can be enforced
 - (6d57b60) Added subcatalog checks for connected, simple graphs with no loops in PMA_ConnectedSubcatalogFilters.m (lower bound is the tree graph condition and upper bound applies the Erdos-Gallai theorem)
 - (8326d71) Added additional example to INSTALL_PMA_project.m
-- (41f5429) Added custom label coloring function option to PMA_LabelColors.m
-- (41f5429) Added PMA_TEST_MultigraphIsomorphism.m to help test for labeled multigraph isomorphism issues
-- (a8f92bb) Added footer image
 - (b1bcedd) Added initial implementation of tree_v12DFS. Utilizes NSC.multiedgeA to limit the number of multiedges and loops during the graph generation process.
 - (b1bcedd) Added optional randomizer to the ordering of the graphs in the plot function (use opts.plots.randomize = true)
 - (b1bcedd) Added PMA_Check4PathWithIntermediate.m which checks if there exists a path between a defined start and end node that contains a specified intermediate node
@@ -177,6 +166,17 @@ This release includes . The release is based on commit .
 - (58151e1) Added mex option for tree_v12DFS (including coder and test files)
 - (58151e1) Added version numbers for the python dependencies in the INSTALL_PMA_project.m
 - (a9149cb) Added patterns examples in \examples\patterns
+
+
+
+
+
+
+
+
+
+
+
 
 
 ***
@@ -205,5 +205,14 @@ Considered
 - (1c84354) Added py-networkx option for check labeled graph isomorphisms (see detectiso_networkx.py). Still does not work with multigraphs
 - (1c84354) Fixed (finally) issues with checking isomorphisms for labeled multigraphs for py-igraph and matlab options. See PMA_TEST_MultigraphIsomorphism.m test the fix.
 - (034b843) Fixed issue slowing down the python iso checking function using PMA_ChangeFolder.m
-
-
+- (41f5429) Added PMA_TEST_MultigraphIsomorphism.m to help test for labeled multigraph isomorphism issues
+- (b4a6f7e) Added more simple checks to RemovedColoredIsosPython.m (two isomorphic graphs must have the same degree and triangle distributions). Potentially will include more simple checks.
+- (58151e1) Updated PythonIsoSetup.md
+- (a9149cb) Updated file names for some of the idetc201660212 and md161635 examples
+- (1c84354) Removed extra white space in a number of files
+- (74c8524) Changed the plot style in PMA_PlotTreeEnumerate.m
+- (74c8524) Cleaned up some of the functions in /tests/
+- (a8f92bb) Added footer image
+- (41f5429) Added custom label coloring function option to PMA_LabelColors.m
+- (f5ef2b1) Added legacy function wrappers for UniqueUsefulGraphs and TreeSaveGraphs in /src/legacy/
+- (a7ac593) Added lower bound calculation from JMD paper (Eqn. 12)
