@@ -1,18 +1,24 @@
 Release vX
 
 This release includes . The release is based on commit .
-**Features**
+
 - Added many OEIS examples with a standardized method for evaluating them (41f5429, 8d74a09, 085aab7, b1bcedd, 5091d6b, 58151e1)
+- New plotting features
+  - Added color library feature in PMA_LabelColors.m (bea0de7)
 
-**Changes**
 
-**Fixes**
+- Major improvements, fixes, and additional features to the labeled graph isomorphism checking methods
+  - Additional simple checks and improved implementations (b4a6f7e, 79a97bc, 085aab7, 034b843)
+  - Added ```py-networkx``` option but is not generally faster than ```py-igraph``` (1c84354)
+  - Fixed issue with checking isomorphisms for labeled multigraphs (1c84354)
+
+
+
 
 ***
 
 **Fixes**
 - (b4a6f7e) Fixed bug in InitialPortIsoFilter.m and slightly improved the efficiency
-- (034b843) Fixed issue slowing down the python iso checking function using PMA_ChangeFolder.m
 - (79a97bc) Fixed performance slowdown when the number of prealocated graph storage was excedded in PMA_EnumerateAlg10.m
 - (0b2e600) Fixed bug in GenerateFeasibleGraphs.m where the sorted problem elements were used to create Bm instead of the original problem elements (still might be some bugs related to the line-connectivity constraints if sorting of (C,R,P) is performed, see the toggle below)
 - (b9517ad) Fixed a bug in ReorderCRP.m related to line-connectivity constraints. See Test_NSC_LineConstraintsOrdering.m. Some other minor improvements to ReorderCRP.m have been included
@@ -26,7 +32,6 @@ This release includes . The release is based on commit .
 - (d73be8a) Fixed issue in PMA_TreeSaveGraphs.m when M is not large enough
 - (d73be8a) Fixed issue in PMA_ConnectivityMatrix.m for different input A data types
 - (d73be8a) Fixed issue in PMA_PortIsoFIlter.m when data type for M was not sufficient (not uint16)
-- (1c84354) Fixed (finally) issues with checking isomorphisms for labeled multigraphs for py-igraph and matlab options. See PMA_TEST_MultigraphIsomorphism.m test the fix.
 - (74c8524) Fixed bug in PMA_PlotMatlab.m and PMA_PlotMatlab2018b.m when the graph has more than 10 replicates
 - (8326d71) Fixed bug with overloaded assert.m in MFX 10922 by deleting it in INSTALL_PMA_project.m
 - (8326d71) Fixed bug in PMA_CheckNSCFeasibility.m when loops are present with NSC.simple
@@ -43,14 +48,11 @@ This release includes . The release is based on commit .
 
 **Changes**
 - (b4a6f7e) Changed display functions in GenerateWithSubcatalogs.m to show more information
-- (b4a6f7e) Changed RemovedColoredIsosPython.m to be more efficient (bins are now only indices, more efficient concatenation, and other general cleanups)
 - (b4a6f7e) Changed ex_md161635_Suspension_Extra_Constraints.m to handle better labeling of 'p'-type components
 - (034b843) Changed plot-related options by moving them into opts.plots
 - (034b843) Changed default opts.plot.plotfun to 'matlab'
-- (034b843) Changed many of the src/plot functions to be more efficient and reduce calls to external includes
 - (034b843) Changed PMA_RemoveIsoColoredGraphsMatlab.m to be more consistent with the python implementation
 - (034b843) Refactored parts of src/plot, src/iso, and src/tree
-- (79a97bc) Changed the implementation of the simple checks in PMA_IsoBFS.m (much faster)
 - (0b2e600) Changed how ParallelToogle.m works. It will no longer delete/create a parallel pool if one already exists with the correct number of workers
 - (b9517ad) Changed what is printed to the command window with isomethod = 'none' is used to better convey that the graphs might not be unique. Also, made what is printed consistent between some of the methods
 - (b9517ad) Changed the implementation of PMA_RemovedStranded.m (computation time decreased by 3x or more in tested cases)
@@ -61,8 +63,7 @@ This release includes . The release is based on commit .
 - (f5ef2b1) Changed the name of the main function to PMA_UniqueFeasibleGraphs.m from UniqueUsefulGraphs.m
 - (f5ef2b1) Removed code from /src/pm/ containing functions found in MFX 52301 (now downloaded in the install file). Some function names have changed
 - (f5ef2b1) Changed implementation of PMA_SortAsPerfectMatching (now about 2x faster)
-- (f5ef2b1) Refactored functions in /src/, src/nsc/, src/tree/
-- (f5ef2b1) Changed README.md with new references and other changes
+
 - (a7ac593) Move NSC checks to a separate function named PMA_CheckNSCFeasibility.m
 - (a7ac593) Changed unusefulFlag to feasibleFlag for declaring a graph infeasible
 - (a7ac593) Improved the efficiency of some parts of PMA_GenerateFeasibleGraphs.m
@@ -73,8 +74,6 @@ This release includes . The release is based on commit .
 - (d0137f1) Changed the internal names of the enumeration algorithms (e.g., PMA_EnumerateAlg1 -> PMA_EnumerationAlg_v1)
 - (d0137f1) Changed the ordering of the inputs for the enumeration algorithms for more consistency
 - (d0137f1) Changed PMA_PlotTreeEnumerate to show what edge was added, sort the tree graph, and other improvements (analysis versions updated to provide this information)
-- (d0137f1) Changed PMA_DefaultOpts and PMA_DefaultNSC to set the required data type for a number of options
-- (d73be8a) Removed extra white space in a number of files
 - (1c84354) Changed PMA_ParallelToggle.m to allow more ways to control parallel pool creation (see PMA_TEST_ParallelToggle.m)
 - (1c84354) Changed how labeled graph isomorphisms are checked
   - PMA_RemoveIsoColoredGraphs.m -> PMA_RemoveIsoLabeledGraphs.m (but legacy call is still possible)
@@ -96,8 +95,6 @@ This release includes . The release is based on commit .
 - (41f5429) Improvements to PMA_PadCatRowVectors.m, PMA_ConnCompBins.m, and PMA_BinBasedSorting.m
 - (41f5429) Improvements to PMA_RemovedStranded.m using PMA_ConnCompBins.m
 - (41f5429) Removed all dependence on PMA_IsoBFS.m (now PMA_RemoveIsoLabeledGraphs.m)
-- (41f5429) Changed the ordering of some checks in PMA_DefaultNSC.m
-- (41f5429) Renamed PMA_ChangeFolder.m to PMA_Change2PythonFolder.m
 - (41f5429) Renamed closeallbio to PMA_closeallbio (although closeallbio still works)
 - (b1bcedd) Changed the names of some of the NSC fields
   - NSC.bounds.Nr -> NSC.Nr
@@ -140,11 +137,9 @@ This release includes . The release is based on commit .
 - (f5ef2b1) Added legacy function wrappers for UniqueUsefulGraphs and TreeSaveGraphs in /src/legacy/
 - (a7ac593) Added lower bound calculation from JMD paper (Eqn. 12)
 - (4dbc5b1) Added PMA_DetectCycle.m which checks if an undirected graph has a cycle (based on MFX 29438)
-- (5620d6e) Added silent running feature to INSTALL_PMA_project.m
 - (5620d6e) Added tree_v10_mex option (seems faster in some cases but more testing is needed)
 - (bea0de7) Added a root .gitignore to ignore all folders in the project named /.private (and remove redundant gitignores) and all folders named/*_figs
 - (bea0de7) Added some basic graph enumeration examples (perfect matchings, permutations, 1 cycle graphs, labeled-rooted skinny-tree forests)
-- (bea0de7) Added color library feature in PMA_LabelColors.m (change the color library with opts.plots.colorlib). The default now always colors all labels
 - (ca667b9) Added coder scripts to generate the mex files for different algorithms in /optional/mex/. Mex files are no longer included in the repository; they are automatically generated when INSTALL_PMA_Project is run
 - (ca667b9) Added some additional checking to PMA_SortAsPerfectMatching to handle different cases and provide an error message if the input data does not represent a perfect matching
 - (ca667b9) Added two additional simple graph examples: unlabeled trivalent connected graphs with 2n vertices and unlabeled-rooted skinny-tree forests on n vertices
@@ -155,7 +150,6 @@ This release includes . The release is based on commit .
 - (d0137f1) Added a test function that runs all the algorithms (see PMA_TEST_Algorithms)
 - (d73be8a) Added networkx check in INSTALL_PMA_project.m (not yet available)
 - (1c84354) Added additional options to PMA_DefaultOpts.m
-- (1c84354) Added py-networkx option for check labeled graph isomorphisms (see detectiso_networkx.py). Still does not work with multigraphs
 
 - 74c8524) Added the ability to record infeasible branches in *_analysis.m functions (reports how many branches were possible)
 - 74c8524) Added PMA_FixParentPointers.m to fix the parent vector in tree graphs
@@ -172,13 +166,10 @@ This release includes . The release is based on commit .
 - (b1bcedd) Added initial implementation of tree_v12DFS. Utilizes NSC.multiedgeA to limit the number of multiedges and loops during the graph generation process.
 - (b1bcedd) Added optional randomizer to the ordering of the graphs in the plot function (use opts.plots.randomize = true)
 - (b1bcedd) Added PMA_Check4PathWithIntermediate.m which checks if there exists a path between a defined start and end node that contains a specified intermediate node
-
 - (085aab7) Added PMA_SubcatalogEnumerationAlg_v2.m which allows for linear penalty and linear satisfaction constraints to be specified (see PMA_TEST_SubcatalogConstraints.m for a test function)
-- (085aab7) Added label-shifted spectrum graph invariant check to PMA_RemoveIsoLabeledGraphs.m. In most cases, this filters out all unnecessary graph isomorphism checks and substantially reduces overall computation time
 - (085aab7) Added in code to help with counting the number of generated and feasible graphs in PMA_GenerateFeasibleGraphs.m
 - (085aab7) Added an optional subcatalog check for the existence of a bipartite graph in PMA_BipartiteSubcatalogFilters.m
 - (085aab7) Added PMA_TreeAnalysis.m to help with the standardization of the analysis version of the enumeration algorithms
-
 - (5091d6b) Added a banner and some toolbox checks to INSTALL_PMA_project.m
 - (6913b24) Added an optional output argument to PMA_RemoveIsoLabeledGraphs.m which generates an array where for every input graph, an index is assigned for the corresponding unique graph (it can be itself). There will be only as many unique indices in isoGraphIdx as unique graphs in the input. See PMA_TEST_StochasticGraphs.m for how it can be used.
 - (58151e1) Added new dependency MFX 68575 which includes a faster implementation of base2dec
@@ -199,6 +190,20 @@ Considered
 - (5091d6b) Added OEIS examples A000029, A060542, and A306334
 - (5091d6b) Added test function PMA_TEST_OEIS.m that tests OEIS examples in a standardized form (useful for testing most of the methods all at once). All OEIS examples have been converted to the appropriate standardized form.
 - (58151e1) Changed PMA_TEST_OEIS.m to allow for opts as an optional input (see PMA_EX_OEIScommon.m) to the OEIS examples and make it easier to store the results
-
+- (034b843) Changed many of the src/plot functions to be more efficient and reduce calls to external includes
+- (bea0de7) Added color library feature in PMA_LabelColors.m (change the color library with opts.plots.colorlib). The default now always colors all labels
+- (d0137f1) Changed PMA_DefaultOpts and PMA_DefaultNSC to set the required data type for a number of options
+- (d73be8a) Removed extra white space in a number of files
+- (5620d6e) Added silent running feature to INSTALL_PMA_project.m
+- (f5ef2b1) Refactored functions in /src/, src/nsc/, src/tree/
+- (f5ef2b1) Changed README.md with new references and other changes
+- (41f5429) Changed the ordering of some checks in PMA_DefaultNSC.m
+- (41f5429) Renamed PMA_ChangeFolder.m to PMA_Change2PythonFolder.m
+- (b4a6f7e) Changed RemovedColoredIsosPython.m to be more efficient (bins are now only indices, more efficient concatenation, and other general cleanups)
+- (79a97bc) Changed the implementation of the simple checks in PMA_IsoBFS.m (much faster)
+- (085aab7) Added label-shifted spectrum graph invariant check to PMA_RemoveIsoLabeledGraphs.m. In most cases, this filters out all unnecessary graph isomorphism checks and substantially reduces overall computation time
+- (1c84354) Added py-networkx option for check labeled graph isomorphisms (see detectiso_networkx.py). Still does not work with multigraphs
+- (1c84354) Fixed (finally) issues with checking isomorphisms for labeled multigraphs for py-igraph and matlab options. See PMA_TEST_MultigraphIsomorphism.m test the fix.
+- (034b843) Fixed issue slowing down the python iso checking function using PMA_ChangeFolder.m
 
 
