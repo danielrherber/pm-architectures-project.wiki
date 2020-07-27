@@ -1,7 +1,9 @@
 Release vX
 
 This release includes . The release is based on commit .
+There have been many changes to the options (```opts```) and network structure constraint (```NSC```) structures so please see these files .
 
+### Summary of the Changes from v3.0:
 - New graph enumeration algorithms
   - Added v10 algorithm which is a breadth-first search implementation of v8 (b4a6f7e, 79a97bc)
   - Added v11 algorithms based touched vertex promotion enhancement (13ed289, 6d57b60)
@@ -9,7 +11,8 @@ This release includes . The release is based on commit .
   - Updated analysis versions (d0137f1, 74c8524, 085aab7)
   - Updated stochastic versions (b9517ad, 6913b24)
 - Major improvements, fixes, and additional features to the labeled graph isomorphism checking methods
-  - Additional simple graph invariant checks and improved implementations (b4a6f7e, 79a97bc, 085aab7, 034b843, 5091d6b)
+  - Now a single function combining the matlab and python versions as well as PMA_IsoBFS.m into PMA_RemoveIsoLabeledGraphs.m (1c84354)
+  - Additional simple graph invariant checks and improved implementations (b4a6f7e, 1c84354, 79a97bc, 085aab7, 034b843, 5091d6b)
   - Fixed issue with checking isomorphisms for labeled multigraphs (1c84354, 41f5429)
   - Added ```py-networkx``` option but is not generally faster than ```py-igraph``` (1c84354, d73be8a)
 - Major improvements, fixes, and additional features for subcatalog specification and generation
@@ -21,6 +24,12 @@ This release includes . The release is based on commit .
   - Subcatalogs are now sorted by the total number of ports to reduce average total computation time (6d57b60)
   - Additional custom subcatalog constraints for specific graph classes (6d57b60, 085aab7, 085aab7)
   - Bug fixes (5091d6b, b1bcedd)
+- Updates to network structure constraints methods
+  - Moved NSC checks to a separate function named PMA_CheckNSCFeasibility.m (a7ac593, 6d57b60)
+  - Changed how ```NSC.loops``` works so that you can specify if loops are allowed or not without it being overwritten in PMA_ExpandPossibleAdj.m (6d57b60)
+  - Added PMA_Check4PathWithIntermediate.m which checks if there exists a path between a defined start and end node that contains a specified intermediate node (b1bcedd)
+  - Changed the names of many NSC fields (6d57b60, b1bcedd)
+  - Bug fixes (0b2e600, b9517ad, b4a6f7e, d73be8a, 8326d71, e84b2e1)
 - New plotting features, changes, and fixes
   - Added color library feature in PMA_LabelColors.m (bea0de7) and custom coloring function (41f5429)
   - Added optional randomizer to the ordering of the graphs in the plot function (b1bcedd)
@@ -40,57 +49,11 @@ This release includes . The release is based on commit .
 - Changed PMA_ParallelToggle.m to allow more ways to control parallel pool creation (1c84354, 0b2e600, b9517ad, b1bcedd)
 - Fixed bug in PMA_SortAsPerfectMatching.m where the data type was too small (int8 -> int16). However, some previous (old) examples run out of memory (085aab7)
 - Fixed issue in PMA_TreeSaveGraphs.m when M is not large enough (d73be8a) 
-
 - Performance improvements to many subfunctions (41f5429, 58151e1, a9149cb, f5ef2b1, b9517ad, b1bcedd, 4dbc5b1, a7ac593)
-- New helper functions for connected components (79a97bc), cycle detection (4dbc5b1), parent pointers (74c8524)
+- New helper functions for connected components (79a97bc), cycle detection (4dbc5b1), parent pointers (74c8524), and decimal labels (58151e1)
+- Fixed issues some issues with generating structured graphs but not all methods are working at the time of release (b780435)
 
 
-- Updates to NSCs
-  - Moved NSC checks to a separate function named PMA_CheckNSCFeasibility.m (a7ac593, 6d57b60)
-  - Added PMA_Check4PathWithIntermediate.m which checks if there exists a path between a defined start and end node that contains a specified intermediate node (b1bcedd)
-  - Bug fixes (0b2e600, b9517ad, b4a6f7e, d73be8a, 8326d71, e84b2e1)
-
-
-***
-
-**Fixes**
-- (a7ac593) Fixed a bug PMA_GeneratePortsGraph.m when row vectors are provided for C and R
-- (13ed289) Fixed a bug in PMA_TreeGather created in the last commit
-- (d73be8a) Fixed issue in PMA_ConnectivityMatrix.m for different input A data types
-- (8326d71) Fixed bug with overloaded assert.m in MFX 10922 by deleting it in INSTALL_PMA_project.m
-
-- (b1bcedd) Fixed bug in INSTALL_PMA_project.m by readding contents after file deletion (assert.m)
-
-- (5091d6b) Fixed issues in some OEIS sequences when n was small
-
-**Changes**
-- (ca667b9) Changed PMA_PortIsoFilter to retain the original ordering of the graphs (seems to help with reducing the number of isomorphism checks)
-- (d0137f1) Changed the ordering of the inputs for the enumeration algorithms for more consistency
-- (1c84354) Changed how labeled graph isomorphisms are checked
-  - PMA_RemoveIsoColoredGraphs.m -> PMA_RemoveIsoLabeledGraphs.m (but legacy call is still possible)
-  - Combined matlab and python versions (but legacy calls are still possible)
-  - Combined PMA_IsoBFS.m with PMA_RemoveIsoLabeledGraphs.m
-  - Many additional simple checks in PMA_RemoveIsoLabeledGraphs.m that improve execution time
-- (6d57b60) Changed how NSC.loops works (you now can specify if loops are allowed or not without it being overwritten in PMA_ExpandPossibleAdj.m)
-- (6d57b60) Changed NSC.counts -> NSC.simple
-- (6d57b60) Changed PMA_DefaultNSC.m to handle new NSCs and now potentially modifies (L,P,R)
-- (b1bcedd) Changed the names of some of the NSC fields
-  - NSC.bounds.Nr -> NSC.Nr
-  - NSC.bounds.Np -> NSC.Np
-  - NSC.Bind -> NSC.lineTriple
-  - NSC.A -> NSC.directA
-  - opts.subcatalogfun -> NSC.userCatalogNSC
-  - opts.customfun -> NSC.userGraphNSC
-- (b780435) Updated structured graph code
-  - Examples work again but not all methods seem to be working
-  - Using the prefix PMA_STRUCT_* for the files associated with generating structured graphs
-  - Enabled better parallel computing and a display function in PMA_STRUCT_UniqueUsefulGraphs.m
-
-**Features**
-- (ca667b9) Added some additional checking to PMA_SortAsPerfectMatching to handle different cases and provide an error message if the input data does not represent a perfect matching
-- (d0137f1) Added a test function that runs all the algorithms (see PMA_TEST_Algorithms)
-- (085aab7) Added in code to help with counting the number of generated and feasible graphs in PMA_GenerateFeasibleGraphs.m
-- (58151e1) Added PMA_UpdateLn.m which updates Ln from L if any Graphs.Ln is nan (i.e., L changed). Faster than the previous method that updated Ln whenever L changed
 
 
 ***
@@ -237,3 +200,23 @@ Considered
 - (d73be8a) Fixed issue in PMA_PortIsoFIlter.m when data type for M was not sufficient (not uint16)
 - (8326d71) Fixed bug in PMA_CheckNSCFeasibility.m when loops are present with NSC.simple
 - (e84b2e1) Fixed bug in PMA_DefaultNSC.m
+- (8326d71) Fixed bug with overloaded assert.m in MFX 10922 by deleting it in INSTALL_PMA_project.m
+- (b1bcedd) Fixed bug in INSTALL_PMA_project.m by readding contents after file deletion (assert.m)
+- (d0137f1) Changed the ordering of the inputs for the enumeration algorithms for more consistency
+- (d73be8a) Fixed issue in PMA_ConnectivityMatrix.m for different input A data types
+- (5091d6b) Fixed issues in some OEIS sequences when n was small
+- (1c84354) Changed how labeled graph isomorphisms are checked
+  - PMA_RemoveIsoColoredGraphs.m -> PMA_RemoveIsoLabeledGraphs.m (but legacy call is still possible)
+  - Combined matlab and python versions (but legacy calls are still possible)
+  - Combined PMA_IsoBFS.m with PMA_RemoveIsoLabeledGraphs.m
+  - Many additional simple checks in PMA_RemoveIsoLabeledGraphs.m that improve execution time
+- (a7ac593) Fixed a bug PMA_GeneratePortsGraph.m when row vectors are provided for C and R
+- (13ed289) Fixed a bug in PMA_TreeGather created in the last commit
+- (58151e1) Added PMA_UpdateLn.m which updates Ln from L if any Graphs.Ln is nan (i.e., L changed). Faster than the previous method that updated Ln whenever L changed
+- (ca667b9) Added some additional checking to PMA_SortAsPerfectMatching to handle different cases and provide an error message if the input data does not represent a perfect matching
+- (d0137f1) Added a test function that runs all the algorithms (see PMA_TEST_Algorithms)
+- (085aab7) Added in code to help with counting the number of generated and feasible graphs in PMA_GenerateFeasibleGraphs.m
+- (b780435) Updated structured graph code
+  - Examples work again but not all methods seem to be working
+  - Using the prefix PMA_STRUCT_* for the files associated with generating structured graphs
+  - Enabled better parallel computing and a display function in PMA_STRUCT_UniqueUsefulGraphs.m
