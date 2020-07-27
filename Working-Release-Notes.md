@@ -6,7 +6,7 @@ There have been many changes to the options (```opts```) and network structure c
 Reviewing the [Examples](https://github.com/danielrherber/pm-architectures-project/blob/master/examples/) may also be helpful.
 The release is based on commit XXXXXXX.
 
-### Summary of the Changes from v3.0:
+### Summary of the Changes:
 - New graph enumeration algorithms
   - Added v10 algorithm which is a breadth-first search implementation of v8 (b4a6f7e, 79a97bc)
   - Added v11 algorithms based touched vertex promotion enhancement (13ed289, 6d57b60)
@@ -33,13 +33,13 @@ The release is based on commit XXXXXXX.
   - Changed the names of many NSC fields so see [PMA_DefaultNSC.m](https://github.com/danielrherber/pm-architectures-project/blob/master/src/PMA_DefaultNSC.m) (6d57b60, b1bcedd)
   - Changed how ```NSC.loops``` works so that you can specify if loops are allowed or not without it being overwritten in 
 [PMA_ExpandPossibleAdj.m](https://github.com/danielrherber/pm-architectures-project/blob/master/src/nsc/PMA_ExpandPossibleAdj.m) (6d57b60)
-  - Added PMA_Check4PathWithIntermediate.m which checks if there exists a path between a defined start and end node that contains a specified intermediate node (b1bcedd)
+  - Added [PMA_Check4PathWithIntermediate.m](https://github.com/danielrherber/pm-architectures-project/blob/master/src/nsc/PMA_Check4PathWithIntermediate.m) which checks if there exists a path between a defined start and end node that contains a specified intermediate node (b1bcedd)
   - Bug fixes (0b2e600, b9517ad, b4a6f7e, d73be8a, 8326d71, e84b2e1)
 - New plotting features, changes, and fixes
-  - Added color library feature in PMA_LabelColors.m (bea0de7) and custom coloring function (41f5429)
+  - Added color library feature in [PMA_LabelColors.m](https://github.com/danielrherber/pm-architectures-project/blob/master/src/plot/PMA_LabelColors.m) (bea0de7) and custom coloring function (41f5429)
   - Added optional randomizer to the ordering of the graphs in the plot function (b1bcedd)
   - Added optional replicate numbers in plots (034b843)
-  - Changed PMA_PlotTreeEnumerate.m to show what edge was added, sort the tree graph, and other improvements (d0137f1)
+  - Changed [PMA_PlotTreeEnumerate.m](https://github.com/danielrherber/pm-architectures-project/blob/master/src/plot/PMA_PlotTreeEnumerate.m) to show what edge was added, sort the tree graph, and other improvements (d0137f1)
   - Changed default plot function type to ```matlab``` (034b843)
   - Bug fixes (ca667b9, 74c8524) 
 - New examples
@@ -56,6 +56,3 @@ The release is based on commit XXXXXXX.
 - Performance improvements to many subfunctions (41f5429, 58151e1, a9149cb, f5ef2b1, b9517ad, b1bcedd, 4dbc5b1, a7ac593)
 - New helper functions for [connected components bins](https://github.com/danielrherber/pm-architectures-project/blob/master/src/utilities/PMA_ConnCompBins.m) (79a97bc), [cycle detection](https://github.com/danielrherber/pm-architectures-project/blob/master/src/utilities/PMA_DetectCycle.m) (4dbc5b1), [parent pointers](https://github.com/danielrherber/pm-architectures-project/blob/master/src/utilities/PMA_FixParentPointers.m) (74c8524), and [decimal labels](https://github.com/danielrherber/pm-architectures-project/blob/master/src/utilities/PMA_UpdateLn.m) (58151e1)
 - Fixed issues some issues with generating structured graphs but not all methods are working at the time of release (b780435)
-
-
-
