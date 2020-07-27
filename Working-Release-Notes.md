@@ -1,6 +1,14 @@
 Release vX
 
 This release includes . The release is based on commit .
+**Features**
+- Added many OEIS examples with a standardized method for evaluating them (41f5429, 8d74a09, 085aab7, b1bcedd, 5091d6b, 58151e1)
+
+**Changes**
+
+**Fixes**
+
+***
 
 **Fixes**
 - (b4a6f7e) Fixed bug in InitialPortIsoFilter.m and slightly improved the efficiency
@@ -104,7 +112,6 @@ This release includes . The release is based on commit .
 - (085aab7) Removed triangles graph invariant because it was slow and not very helpful (see label-shifted spectrum below)
 - (5091d6b) Changed implementation of PMA_SubcatalogEnumerationAlg_v2.m to be faster
 - (5091d6b) Changed implementation of PMA_RemoveIsoLabeledGraphs.m to precompute graph invariant comparisons using unique
-- (58151e1) Changed PMA_TEST_OEIS.m to allow for opts as an optional input (see PMA_EX_OEIScommon.m) to the OEIS examples and make it easier to store the results
 - (58151e1) Changed PMA_UniqueFeasibleGraphs.m to return opts as the second output
 - (58151e1) Updated PythonIsoSetup.md
 - (58151e1) Minor improvements to PMAex_md161635_suspensionConstraints.m
@@ -149,7 +156,7 @@ This release includes . The release is based on commit .
 - (d73be8a) Added networkx check in INSTALL_PMA_project.m (not yet available)
 - (1c84354) Added additional options to PMA_DefaultOpts.m
 - (1c84354) Added py-networkx option for check labeled graph isomorphisms (see detectiso_networkx.py). Still does not work with multigraphs
-- (8d74a09) Added a number of OEIS examples to /examples/oeis/ (also moved all examples from /examples/basic/)
+
 - 74c8524) Added the ability to record infeasible branches in *_analysis.m functions (reports how many branches were possible)
 - 74c8524) Added PMA_FixParentPointers.m to fix the parent vector in tree graphs
 - (6d57b60) Added v11 algorithms that implement the touched vertex promotion enhancement. From now on, all new graph generation algorithms will come in DFS and BFS forms in the same directory.
@@ -161,24 +168,37 @@ This release includes . The release is based on commit .
 - (8326d71) Added additional example to INSTALL_PMA_project.m
 - (41f5429) Added custom label coloring function option to PMA_LabelColors.m
 - (41f5429) Added PMA_TEST_MultigraphIsomorphism.m to help test for labeled multigraph isomorphism issues
-- (41f5429) Added OEIS A000598 and A032279
 - (a8f92bb) Added footer image
 - (b1bcedd) Added initial implementation of tree_v12DFS. Utilizes NSC.multiedgeA to limit the number of multiedges and loops during the graph generation process.
 - (b1bcedd) Added optional randomizer to the ordering of the graphs in the plot function (use opts.plots.randomize = true)
 - (b1bcedd) Added PMA_Check4PathWithIntermediate.m which checks if there exists a path between a defined start and end node that contains a specified intermediate node
-- (b1bcedd) Added A108246, A134818, and A289158 to /examples/oeis/
+
 - (085aab7) Added PMA_SubcatalogEnumerationAlg_v2.m which allows for linear penalty and linear satisfaction constraints to be specified (see PMA_TEST_SubcatalogConstraints.m for a test function)
 - (085aab7) Added label-shifted spectrum graph invariant check to PMA_RemoveIsoLabeledGraphs.m. In most cases, this filters out all unnecessary graph isomorphism checks and substantially reduces overall computation time
 - (085aab7) Added in code to help with counting the number of generated and feasible graphs in PMA_GenerateFeasibleGraphs.m
 - (085aab7) Added an optional subcatalog check for the existence of a bipartite graph in PMA_BipartiteSubcatalogFilters.m
 - (085aab7) Added PMA_TreeAnalysis.m to help with the standardization of the analysis version of the enumeration algorithms
-- (085aab7) Added OEIS examples A001190 and A008277
-- (5091d6b) Added test function PMA_TEST_OEIS.m that tests OEIS examples in a standardized form (useful for testing most of the methods all at once). All OEIS examples have been converted to the appropriate standardized form.
+
 - (5091d6b) Added a banner and some toolbox checks to INSTALL_PMA_project.m
-- (5091d6b) Added OEIS examples A000029, A060542, and A306334
 - (6913b24) Added an optional output argument to PMA_RemoveIsoLabeledGraphs.m which generates an array where for every input graph, an index is assigned for the corresponding unique graph (it can be itself). There will be only as many unique indices in isoGraphIdx as unique graphs in the input. See PMA_TEST_StochasticGraphs.m for how it can be used.
 - (58151e1) Added new dependency MFX 68575 which includes a faster implementation of base2dec
 - (58151e1) Added PMA_UpdateLn.m which updates Ln from L if any Graphs.Ln is nan (i.e., L changed). Faster than the previous method that updated Ln whenever L changed
 - (58151e1) Added mex option for tree_v12DFS (including coder and test files)
 - (58151e1) Added version numbers for the python dependencies in the INSTALL_PMA_project.m
 - (a9149cb) Added patterns examples in \examples\patterns
+
+
+***
+
+Considered
+
+- (41f5429) Added OEIS A000598 and A032279
+- (8d74a09) Added a number of OEIS examples to /examples/oeis/ (also moved all examples from /examples/basic/)
+- (085aab7) Added OEIS examples A001190 and A008277
+- (b1bcedd) Added A108246, A134818, and A289158 to /examples/oeis/
+- (5091d6b) Added OEIS examples A000029, A060542, and A306334
+- (5091d6b) Added test function PMA_TEST_OEIS.m that tests OEIS examples in a standardized form (useful for testing most of the methods all at once). All OEIS examples have been converted to the appropriate standardized form.
+- (58151e1) Changed PMA_TEST_OEIS.m to allow for opts as an optional input (see PMA_EX_OEIScommon.m) to the OEIS examples and make it easier to store the results
+
+
+
