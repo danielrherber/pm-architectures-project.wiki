@@ -104,6 +104,21 @@ This release includes . The release is based on commit .
 - (085aab7) Removed triangles graph invariant because it was slow and not very helpful (see label-shifted spectrum below)
 - (5091d6b) Changed implementation of PMA_SubcatalogEnumerationAlg_v2.m to be faster
 - (5091d6b) Changed implementation of PMA_RemoveIsoLabeledGraphs.m to precompute graph invariant comparisons using unique
+- (58151e1) Changed PMA_TEST_OEIS.m to allow for opts as an optional input (see PMA_EX_OEIScommon.m) to the OEIS examples and make it easier to store the results
+- (58151e1) Changed PMA_UniqueFeasibleGraphs.m to return opts as the second output
+- (58151e1) Updated PythonIsoSetup.md
+- (58151e1) Minor improvements to PMAex_md161635_suspensionConstraints.m
+- (a9149cb) Updated main README
+  - Updated references, including the new IDETC 2020 paper describing many enhancements
+  - Added links for the dependencies
+  - Fixed image
+- (a9149cb) Updated file names for some of the idetc201660212 and md161635 examples
+- (a9149cb) Improved the case when a subcatalog has zero ports (tests indicate 2.4x improvement)
+- (b780435) Changed formatting, indentation, and trailing spaces in many files
+- (b780435) Updated structured graph code
+  - Examples work again but not all methods seem to be working
+  - Using the prefix PMA_STRUCT_* for the files associated with generating structured graphs
+  - Enabled better parallel computing and a display function in PMA_STRUCT_UniqueUsefulGraphs.m
 
 **Features**
 - (b4a6f7e) Added more simple checks to RemovedColoredIsosPython.m (two isomorphic graphs must have the same degree and triangle distributions). Potentially will include more simple checks.
@@ -162,3 +177,8 @@ This release includes . The release is based on commit .
 - (5091d6b) Added a banner and some toolbox checks to INSTALL_PMA_project.m
 - (5091d6b) Added OEIS examples A000029, A060542, and A306334
 - (6913b24) Added an optional output argument to PMA_RemoveIsoLabeledGraphs.m which generates an array where for every input graph, an index is assigned for the corresponding unique graph (it can be itself). There will be only as many unique indices in isoGraphIdx as unique graphs in the input. See PMA_TEST_StochasticGraphs.m for how it can be used.
+- (58151e1) Added new dependency MFX 68575 which includes a faster implementation of base2dec
+- (58151e1) Added PMA_UpdateLn.m which updates Ln from L if any Graphs.Ln is nan (i.e., L changed). Faster than the previous method that updated Ln whenever L changed
+- (58151e1) Added mex option for tree_v12DFS (including coder and test files)
+- (58151e1) Added version numbers for the python dependencies in the INSTALL_PMA_project.m
+- (a9149cb) Added patterns examples in \examples\patterns
