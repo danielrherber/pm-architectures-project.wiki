@@ -2,30 +2,14 @@ Release vX
 
 This release includes . The release is based on commit .
 
-- New plotting features, changes, and fixes
-  - Added color library feature in PMA_LabelColors.m (bea0de7) and custom coloring function (41f5429)
-  - Added optional randomizer to the ordering of the graphs in the plot function (b1bcedd)
-  - Added optional replicate numbers in plots (034b843)
-  - Changed PMA_PlotTreeEnumerate to show what edge was added, sort the tree graph, and other improvements (d0137f1)
-  - Changed default ```opts.plot.plotfun``` to ```matlab``` (034b843)
-  - Bug fixes (ca667b9, 74c8524)
-- Major improvements, fixes, and additional features to the labeled graph isomorphism checking methods
-  - Additional simple graph invariant checks and improved implementations (b4a6f7e, 79a97bc, 085aab7, 034b843, 5091d6b)
-  - Fixed issue with checking isomorphisms for labeled multigraphs (1c84354, 41f5429)
-  - Added ```py-networkx``` option but is not generally faster than ```py-igraph``` (1c84354, d73be8a)
-- Mex files for the different tree algorithms are now generated during installation (ca667b9, 5620d6e, 58151e1, 13ed289)
-- Dependency updates
-  - Added MFX 68575 which includes a faster implementation of base2dec (58151e1) 
-  - Added MFX 52301 for some perfect matching fucntions (f5ef2b1)
-  - Removed MFX 44673 (ca667b9)
-  - Changed changem.m to PMA_changem.m to remove a toolbox dependency (bea0de7)
-- New examples
-  - Added many OEIS examples with a standardized method for evaluating them (41f5429, 8d74a09, 085aab7, b1bcedd, 5091d6b, 58151e1, bea0de7, ca667b9)
-  - Added patterns examples (a9149cb)
 - New graph enumeration algorithms
   - Added v10 algorithm which is a breadth-first search implementation of v8 (b4a6f7e)
   - Added v11 algorithms based touched vertex promotion enhancement (13ed289, 6d57b60)
   - Added v12 algorithms which utilize ```NSC.multiedgeA``` to limit the number of multiedges and loops during the graph generation process (b1bcedd)
+- Major improvements, fixes, and additional features to the labeled graph isomorphism checking methods
+  - Additional simple graph invariant checks and improved implementations (b4a6f7e, 79a97bc, 085aab7, 034b843, 5091d6b)
+  - Fixed issue with checking isomorphisms for labeled multigraphs (1c84354, 41f5429)
+  - Added ```py-networkx``` option but is not generally faster than ```py-igraph``` (1c84354, d73be8a)
 - Major improvements, fixes, and additional features for subcatalog specification and generation
   - Added v1 subcatalog generation method (6d57b60)
      - Allows for ```P.min``` and ```P.max``` fields to be specified
@@ -35,12 +19,28 @@ This release includes . The release is based on commit .
   - Subcatalogs are now sorted by the total number of ports to reduce average total computation time (6d57b60)
   - Additional custom subcatalog constraints for specific graph classes (6d57b60, 085aab7, 085aab7)
   - Bug fixes (5091d6b, b1bcedd)
-
+- New plotting features, changes, and fixes
+  - Added color library feature in PMA_LabelColors.m (bea0de7) and custom coloring function (41f5429)
+  - Added optional randomizer to the ordering of the graphs in the plot function (b1bcedd)
+  - Added optional replicate numbers in plots (034b843)
+  - Changed PMA_PlotTreeEnumerate to show what edge was added, sort the tree graph, and other improvements (d0137f1)
+  - Changed default ```opts.plot.plotfun``` to ```matlab``` (034b843)
+  - Bug fixes (ca667b9, 74c8524)
+- New examples
+  - Added many OEIS examples with a standardized method for evaluating them (41f5429, 8d74a09, 085aab7, b1bcedd, 5091d6b, 58151e1, bea0de7, ca667b9)
+  - Added patterns examples (a9149cb)
+- Dependency updates
+  - Added MFX 68575 which includes a faster implementation of base2dec (58151e1) 
+  - Added MFX 52301 for some perfect matching fucntions (f5ef2b1)
+  - Removed MFX 44673 (ca667b9)
+  - Added PMA_changem.m to remove a toolbox dependency (bea0de7)
+- Mex files for the different tree algorithms are now generated during installation (ca667b9, 5620d6e, 58151e1, 13ed289)
 - Changed PMA_ParallelToggle.m to allow more ways to control parallel pool creation (1c84354, 0b2e600, b9517ad, b1bcedd)
 - Fixed bug in PMA_SortAsPerfectMatching.m where the data type was too small (int8 -> int16). However, some previous (old) examples run out of memory (085aab7)
 - Moved NSC checks to a separate function named PMA_CheckNSCFeasibility.m (a7ac593, 6d57b60) 
-
 - Performance improvements to many subfunctions (41f5429, 58151e1, a9149cb, f5ef2b1, b9517ad, b1bcedd, 4dbc5b1, a7ac593)
+- New helper functions for connected components (79a97bc), cycle detection (4dbc5b1), parent pointers (74c8524)
+
 
 
 
@@ -63,10 +63,6 @@ This release includes . The release is based on commit .
 - (5091d6b) Fixed issues in some OEIS sequences when n was small
 
 **Changes**
-- (b4a6f7e) Changed ex_md161635_Suspension_Extra_Constraints.m to handle better labeling of 'p'-type components
-- (034b843) Changed plot-related options by moving them into opts.plots
-- (034b843) Changed PMA_RemoveIsoColoredGraphsMatlab.m to be more consistent with the python implementation
-- (b9517ad) Changed PMA_ConnectivityMatrix to use logical
 - (f5ef2b1) Changed the name of the main function to PMA_UniqueFeasibleGraphs.m from UniqueUsefulGraphs.m
 - (ca667b9) Changed PMA_PortIsoFilter to retain the original ordering of the graphs (seems to help with reducing the number of isomorphism checks)
 - (d0137f1) Changed the ordering of the inputs for the enumeration algorithms for more consistency
@@ -91,15 +87,12 @@ This release includes . The release is based on commit .
   - Enabled better parallel computing and a display function in PMA_STRUCT_UniqueUsefulGraphs.m
 
 **Features**
-- (79a97bc) Added function that determines the connected components
 - (b9517ad) Added stochastic versions of v1, v8, and v10 tree algorithms. Removed old implementations
-- (4dbc5b1) Added PMA_DetectCycle.m which checks if an undirected graph has a cycle (based on MFX 29438)
 - (ca667b9) Added some additional checking to PMA_SortAsPerfectMatching to handle different cases and provide an error message if the input data does not represent a perfect matching
 - (d0137f1) Added analysis functions for the remaining algorithms (tree_v10, tree_v11DFS, and tree_v11BFS)
 - (d0137f1) Added exposed options for the BFS algorithms (see PMA_DefaultOpts)
 - (d0137f1) Added a test function that runs all the algorithms (see PMA_TEST_Algorithms)
 - (74c8524) Added the ability to record infeasible branches in *_analysis.m functions (reports how many branches were possible)
-- (74c8524) Added PMA_FixParentPointers.m to fix the parent vector in tree graphs
 - (b1bcedd) Added PMA_Check4PathWithIntermediate.m which checks if there exists a path between a defined start and end node that contains a specified intermediate node
 - (085aab7) Added in code to help with counting the number of generated and feasible graphs in PMA_GenerateFeasibleGraphs.m
 - (085aab7) Added PMA_TreeAnalysis.m to help with the standardization of the analysis version of the enumeration algorithms
@@ -234,3 +227,10 @@ Considered
 - (085aab7) Split up PMA_ConnectedSubcatalogFilters.m into PMA_SimpleGraphFilter.m and PMA_TreeFilter.m because the subcatalog checks can be applied to different cases (connected vs. nonconnected simple graphs)
 - (ca667b9) Changed PMA_TreeSaveGraphs and other functions to no longer require dispstat. This dependency has been removed from INSTALL_PMA_Project.
 - (5091d6b) Added a banner and some toolbox checks to INSTALL_PMA_project.m
+- (b4a6f7e) Changed ex_md161635_Suspension_Extra_Constraints.m to handle better labeling of 'p'-type components
+- (034b843) Changed plot-related options by moving them into opts.plots
+- (034b843) Changed PMA_RemoveIsoColoredGraphsMatlab.m to be more consistent with the python implementation
+- (b9517ad) Changed PMA_ConnectivityMatrix to use logical
+- (79a97bc) Added function that determines the connected components
+- (4dbc5b1) Added PMA_DetectCycle.m which checks if an undirected graph has a cycle (based on MFX 29438)
+- (74c8524) Added PMA_FixParentPointers.m to fix the parent vector in tree graphs
