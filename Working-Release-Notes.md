@@ -3,9 +3,11 @@ Release vX
 This release includes . The release is based on commit .
 
 - New graph enumeration algorithms
-  - Added v10 algorithm which is a breadth-first search implementation of v8 (b4a6f7e)
+  - Added v10 algorithm which is a breadth-first search implementation of v8 (b4a6f7e, 79a97bc)
   - Added v11 algorithms based touched vertex promotion enhancement (13ed289, 6d57b60)
   - Added v12 algorithms which utilize ```NSC.multiedgeA``` to limit the number of multiedges and loops during the graph generation process (b1bcedd)
+  - Updated analysis versions (d0137f1, 74c8524, 085aab7)
+  - Updated stochastic versions (b9517ad, 6913b24)
 - Major improvements, fixes, and additional features to the labeled graph isomorphism checking methods
   - Additional simple graph invariant checks and improved implementations (b4a6f7e, 79a97bc, 085aab7, 034b843, 5091d6b)
   - Fixed issue with checking isomorphisms for labeled multigraphs (1c84354, 41f5429)
@@ -25,7 +27,7 @@ This release includes . The release is based on commit .
   - Added optional replicate numbers in plots (034b843)
   - Changed PMA_PlotTreeEnumerate to show what edge was added, sort the tree graph, and other improvements (d0137f1)
   - Changed default ```opts.plot.plotfun``` to ```matlab``` (034b843)
-  - Bug fixes (ca667b9, 74c8524)
+  - Bug fixes (ca667b9, 74c8524) 
 - New examples
   - Added many OEIS examples with a standardized method for evaluating them (41f5429, 8d74a09, 085aab7, b1bcedd, 5091d6b, 58151e1, bea0de7, ca667b9)
   - Added patterns examples (a9149cb)
@@ -37,33 +39,31 @@ This release includes . The release is based on commit .
 - Mex files for the different tree algorithms are now generated during installation (ca667b9, 5620d6e, 58151e1, 13ed289)
 - Changed PMA_ParallelToggle.m to allow more ways to control parallel pool creation (1c84354, 0b2e600, b9517ad, b1bcedd)
 - Fixed bug in PMA_SortAsPerfectMatching.m where the data type was too small (int8 -> int16). However, some previous (old) examples run out of memory (085aab7)
-- Moved NSC checks to a separate function named PMA_CheckNSCFeasibility.m (a7ac593, 6d57b60) 
+- Fixed issue in PMA_TreeSaveGraphs.m when M is not large enough (d73be8a) 
+
 - Performance improvements to many subfunctions (41f5429, 58151e1, a9149cb, f5ef2b1, b9517ad, b1bcedd, 4dbc5b1, a7ac593)
 - New helper functions for connected components (79a97bc), cycle detection (4dbc5b1), parent pointers (74c8524)
 
 
+- Updates to NSCs
+  - Moved NSC checks to a separate function named PMA_CheckNSCFeasibility.m (a7ac593, 6d57b60)
+  - Added PMA_Check4PathWithIntermediate.m which checks if there exists a path between a defined start and end node that contains a specified intermediate node (b1bcedd)
+  - Bug fixes (0b2e600, b9517ad, b4a6f7e, d73be8a, 8326d71, e84b2e1)
 
 
 ***
 
 **Fixes**
-- (b4a6f7e) Fixed bug in InitialPortIsoFilter.m and slightly improved the efficiency
-- (79a97bc) Fixed performance slowdown when the number of prealocated graph storage was exceeded in PMA_EnumerateAlg10.m
-- (0b2e600) Fixed bug in GenerateFeasibleGraphs.m where the sorted problem elements were used to create Bm instead of the original problem elements (still might be some bugs related to the line-connectivity constraints if sorting of (C,R,P) is performed, see the toggle below)
-- (b9517ad) Fixed a bug in ReorderCRP.m related to line-connectivity constraints. See Test_NSC_LineConstraintsOrdering.m. Some other minor improvements to ReorderCRP.m have been included
 - (a7ac593) Fixed a bug PMA_GeneratePortsGraph.m when row vectors are provided for C and R
 - (13ed289) Fixed a bug in PMA_TreeGather created in the last commit
-- (d73be8a) Fixed issue in PMA_TreeSaveGraphs.m when M is not large enough
 - (d73be8a) Fixed issue in PMA_ConnectivityMatrix.m for different input A data types
-- (d73be8a) Fixed issue in PMA_PortIsoFIlter.m when data type for M was not sufficient (not uint16)
 - (8326d71) Fixed bug with overloaded assert.m in MFX 10922 by deleting it in INSTALL_PMA_project.m
-- (8326d71) Fixed bug in PMA_CheckNSCFeasibility.m when loops are present with NSC.simple
+
 - (b1bcedd) Fixed bug in INSTALL_PMA_project.m by readding contents after file deletion (assert.m)
-- (e84b2e1) Fixed bug in PMA_DefaultNSC.m
+
 - (5091d6b) Fixed issues in some OEIS sequences when n was small
 
 **Changes**
-- (f5ef2b1) Changed the name of the main function to PMA_UniqueFeasibleGraphs.m from UniqueUsefulGraphs.m
 - (ca667b9) Changed PMA_PortIsoFilter to retain the original ordering of the graphs (seems to help with reducing the number of isomorphism checks)
 - (d0137f1) Changed the ordering of the inputs for the enumeration algorithms for more consistency
 - (1c84354) Changed how labeled graph isomorphisms are checked
@@ -87,22 +87,10 @@ This release includes . The release is based on commit .
   - Enabled better parallel computing and a display function in PMA_STRUCT_UniqueUsefulGraphs.m
 
 **Features**
-- (b9517ad) Added stochastic versions of v1, v8, and v10 tree algorithms. Removed old implementations
 - (ca667b9) Added some additional checking to PMA_SortAsPerfectMatching to handle different cases and provide an error message if the input data does not represent a perfect matching
-- (d0137f1) Added analysis functions for the remaining algorithms (tree_v10, tree_v11DFS, and tree_v11BFS)
-- (d0137f1) Added exposed options for the BFS algorithms (see PMA_DefaultOpts)
 - (d0137f1) Added a test function that runs all the algorithms (see PMA_TEST_Algorithms)
-- (74c8524) Added the ability to record infeasible branches in *_analysis.m functions (reports how many branches were possible)
-- (b1bcedd) Added PMA_Check4PathWithIntermediate.m which checks if there exists a path between a defined start and end node that contains a specified intermediate node
 - (085aab7) Added in code to help with counting the number of generated and feasible graphs in PMA_GenerateFeasibleGraphs.m
-- (085aab7) Added PMA_TreeAnalysis.m to help with the standardization of the analysis version of the enumeration algorithms
-- (6913b24) Added an optional output argument to PMA_RemoveIsoLabeledGraphs.m which generates an array where for every input graph, an index is assigned for the corresponding unique graph (it can be itself). There will be only as many unique indices in isoGraphIdx as unique graphs in the input. See PMA_TEST_StochasticGraphs.m for how it can be used.
 - (58151e1) Added PMA_UpdateLn.m which updates Ln from L if any Graphs.Ln is nan (i.e., L changed). Faster than the previous method that updated Ln whenever L changed
-
-
-
-
-
 
 
 ***
@@ -234,3 +222,18 @@ Considered
 - (79a97bc) Added function that determines the connected components
 - (4dbc5b1) Added PMA_DetectCycle.m which checks if an undirected graph has a cycle (based on MFX 29438)
 - (74c8524) Added PMA_FixParentPointers.m to fix the parent vector in tree graphs
+- (79a97bc) Fixed performance slowdown when the number of prealocated graph storage was exceeded in PMA_EnumerateAlg10.m
+- (d0137f1) Added exposed options for the BFS algorithms (see PMA_DefaultOpts)
+- (d0137f1) Added analysis functions for the remaining algorithms (tree_v10, tree_v11DFS, and tree_v11BFS)
+- (74c8524) Added the ability to record infeasible branches in *_analysis.m functions (reports how many branches were possible)
+- (085aab7) Added PMA_TreeAnalysis.m to help with the standardization of the analysis version of the enumeration algorithms
+- (b9517ad) Added stochastic versions of v1, v8, and v10 tree algorithms. Removed old implementations
+- (6913b24) Added an optional output argument to PMA_RemoveIsoLabeledGraphs.m which generates an array where for every input graph, an index is assigned for the corresponding unique graph (it can be itself). There will be only as many unique indices in isoGraphIdx as unique graphs in the input. See PMA_TEST_StochasticGraphs.m for how it can be used.
+- (f5ef2b1) Changed the name of the main function to PMA_UniqueFeasibleGraphs.m from UniqueUsefulGraphs.m
+- (0b2e600) Fixed bug in GenerateFeasibleGraphs.m where the sorted problem elements were used to create Bm instead of the original problem elements (still might be some bugs related to the line-connectivity constraints if sorting of (C,R,P) is performed, see the toggle below)
+- (b9517ad) Fixed a bug in ReorderCRP.m related to line-connectivity constraints. See Test_NSC_LineConstraintsOrdering.m. Some other minor improvements to ReorderCRP.m have been included
+- (b1bcedd) Added PMA_Check4PathWithIntermediate.m which checks if there exists a path between a defined start and end node that contains a specified intermediate node
+- (b4a6f7e) Fixed bug in InitialPortIsoFilter.m and slightly improved the efficiency
+- (d73be8a) Fixed issue in PMA_PortIsoFIlter.m when data type for M was not sufficient (not uint16)
+- (8326d71) Fixed bug in PMA_CheckNSCFeasibility.m when loops are present with NSC.simple
+- (e84b2e1) Fixed bug in PMA_DefaultNSC.m
