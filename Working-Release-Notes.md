@@ -2,14 +2,23 @@ Release vX
 
 This release includes . The release is based on commit .
 
-- Added many OEIS examples with a standardized method for evaluating them (41f5429, 8d74a09, 085aab7, b1bcedd, 5091d6b, 58151e1)
 - New plotting features
   - Added color library feature in PMA_LabelColors.m (bea0de7) and custom coloring function (41f5429)
+  - Changed default ```opts.plot.plotfun``` to ```matlab``` (034b843)
 - Major improvements, fixes, and additional features to the labeled graph isomorphism checking methods
   - Additional simple graph invariant checks and improved implementations (b4a6f7e, 79a97bc, 085aab7, 034b843)
   - Fixed issue with checking isomorphisms for labeled multigraphs (1c84354, 41f5429)
-  - Added ```py-networkx``` option but is not generally faster than ```py-igraph``` (1c84354)
+  - Added ```py-networkx``` option but is not generally faster than ```py-igraph``` (1c84354, d73be8a)
 - Mex files for the different tree algorithms are now generated during installation (ca667b9, 5620d6e, 58151e1, 13ed289)
+- Dependency updates
+  - Added MFX 68575 which includes a faster implementation of base2dec (58151e1) 
+  - Added MFX 52301 for some perfect matching fucntions (f5ef2b1)
+- New examples
+  - Added many OEIS examples with a standardized method for evaluating them (41f5429, 8d74a09, 085aab7, b1bcedd, 5091d6b, 58151e1, bea0de7, ca667b9)
+  - Added patterns examples (a9149cb)
+- New enumeration algorithms
+  -  Added ```tree_v12DFS``` which utilizes ```NSC.multiedgeA``` to limit the number of multiedges and loops during the graph generation process (b1bcedd)
+
 
 ***
 
@@ -39,13 +48,10 @@ This release includes . The release is based on commit .
 - (085aab7) Fixed bug in PMA_SortAsPerfectMatching.m where the data type was too small (int8 -> int16). However, some previous (old) examples run out of memory
 - (5091d6b) Fixed issue when the subcatalog had no replicates but is still feasible in PMA_GenerateCandidateGraphs.m
 - (5091d6b) Fixed issues in some OEIS sequences when n was small
-- (6913b24) Fixed a minor issue in PMA_TreeSaveGraphs.m where extra preallocation was used
 
 **Changes**
-- (b4a6f7e) Changed display functions in GenerateWithSubcatalogs.m to show more information
 - (b4a6f7e) Changed ex_md161635_Suspension_Extra_Constraints.m to handle better labeling of 'p'-type components
 - (034b843) Changed plot-related options by moving them into opts.plots
-- (034b843) Changed default opts.plot.plotfun to 'matlab'
 - (034b843) Changed PMA_RemoveIsoColoredGraphsMatlab.m to be more consistent with the python implementation
 - (034b843) Refactored parts of src/plot, src/iso, and src/tree
 - (0b2e600) Changed how ParallelToogle.m works. It will no longer delete/create a parallel pool if one already exists with the correct number of workers
@@ -54,18 +60,13 @@ This release includes . The release is based on commit .
 - (b9517ad) Changed the implementation of PMA_GeneratePortsGraph.m
 - (b9517ad) Changed the implementation of PMA_ExpandPossibleAdj.m (now uses repelem)
 - (b9517ad) Changed PMA_ConnectivityMatrix to use logical
-- (b9517ad) Refactored parts of src, src/nsc, src/tree, and src/iso (combined TreeEnumerateGather and TreeExploreGather into single function PMA_TreeGather)
 - (f5ef2b1) Changed the name of the main function to PMA_UniqueFeasibleGraphs.m from UniqueUsefulGraphs.m
-- (f5ef2b1) Removed code from /src/pm/ containing functions found in MFX 52301 (now downloaded in the install file). Some function names have changed
 - (f5ef2b1) Changed implementation of PMA_SortAsPerfectMatching (now about 2x faster)
-
 - (a7ac593) Move NSC checks to a separate function named PMA_CheckNSCFeasibility.m
-- (a7ac593) Changed unusefulFlag to feasibleFlag for declaring a graph infeasible
 - (a7ac593) Improved the efficiency of some parts of PMA_GenerateFeasibleGraphs.m
 - (bea0de7) Changed changem.m to PMA_changem.m to remove a toolbox dependency
 - (ca667b9) Changed PMA_PortIsoFilter to retain the original ordering of the graphs (seems to help with reducing the number of isomorphism checks)
 - (ca667b9) Changed PMA_TreeSaveGraphs and other functions to no longer require dispstat. This dependency has been removed from INSTALL_PMA_Project.
-- (d0137f1) Changed the internal names of the enumeration algorithms (e.g., PMA_EnumerateAlg1 -> PMA_EnumerationAlg_v1)
 - (d0137f1) Changed the ordering of the inputs for the enumeration algorithms for more consistency
 - (d0137f1) Changed PMA_PlotTreeEnumerate to show what edge was added, sort the tree graph, and other improvements (analysis versions updated to provide this information)
 - (1c84354) Changed PMA_ParallelToggle.m to allow more ways to control parallel pool creation (see PMA_TEST_ParallelToggle.m)
@@ -81,8 +82,6 @@ This release includes . The release is based on commit .
   - Subcatalogs are sorted by total number of ports
   - Both graph generation and isomorphism checking for each subcatalog is done on the same job (previously all graphs generated then isomorphism checking)
 - (6d57b60) Changed PMA_DefaultNSC.m to handle new NSCs and now potentially modifies (L,P,R)
-- (8326d71) Changed README.md
-- (41f5429) Moved some general utility functions to /src/utilities/
 - (41f5429) Improvements to PMA_PadCatRowVectors.m, PMA_ConnCompBins.m, and PMA_BinBasedSorting.m
 - (41f5429) Improvements to PMA_RemovedStranded.m using PMA_ConnCompBins.m
 - (41f5429) Removed all dependence on PMA_IsoBFS.m (now PMA_RemoveIsoLabeledGraphs.m)
@@ -120,17 +119,12 @@ This release includes . The release is based on commit .
 - (0b2e600) Added the ability to not use the sort function ReorderCRP.m
 - (b9517ad) Added stochastic versions of v1, v8, and v10 tree algorithms. Removed old implementations
 - (4dbc5b1) Added PMA_DetectCycle.m which checks if an undirected graph has a cycle (based on MFX 29438)
-- (bea0de7) Added a root .gitignore to ignore all folders in the project named /.private (and remove redundant gitignores) and all folders named/*_figs
-- (bea0de7) Added some basic graph enumeration examples (perfect matchings, permutations, 1 cycle graphs, labeled-rooted skinny-tree forests)
 - (ca667b9) Added some additional checking to PMA_SortAsPerfectMatching to handle different cases and provide an error message if the input data does not represent a perfect matching
-- (ca667b9) Added two additional simple graph examples: unlabeled trivalent connected graphs with 2n vertices and unlabeled-rooted skinny-tree forests on n vertices
 - (13ed289) Added new enhancement termed touched vertex promotion. During the enumeration process, when a vertex has at least one edge, it is termed "touched". Touched vertices are now promoted in the list of available edges for selection as the initial vertex in a new edge over vertices that have not been touched. This enhancement still covers the desired graph structure space because simply rearranging the vertices in the graph generation process produces the same graph structure space. The potential advantage is reducing the number of graphs generated. It has been observed that 1) we want to arrive at graphs that are infeasible earlier in the generation process and 2) we want to select vertices that generate fewer branches (feasible edges) earlier in the generation process. This enhancement is a heuristic that tries to help with both of these observations. Therefore, in some cases, the inclusion of this enhancement has reduced instances of infeasible and isomorphic graphs. Additional analysis is needed. Two versions are included based on depth-first and breadth-first search methods. The algorithm for tree_v11DFS is based on tree_v8 with the touched vertex enhancement. The algorithm for tree_v11BFS is based on tree_v10 with the touched vertex enhancement.
 - (d0137f1) Added analysis functions for the remaining algorithms (tree_v10, tree_v11DFS, and tree_v11BFS)
 - (d0137f1) Added exposed options for the BFS algorithms (see PMA_DefaultOpts)
 - (d0137f1) Added a test function that runs all the algorithms (see PMA_TEST_Algorithms)
-- (d73be8a) Added networkx check in INSTALL_PMA_project.m (not yet available)
 - (1c84354) Added additional options to PMA_DefaultOpts.m
-
 - 74c8524) Added the ability to record infeasible branches in *_analysis.m functions (reports how many branches were possible)
 - 74c8524) Added PMA_FixParentPointers.m to fix the parent vector in tree graphs
 - (6d57b60) Added v11 algorithms that implement the touched vertex promotion enhancement. From now on, all new graph generation algorithms will come in DFS and BFS forms in the same directory.
@@ -139,7 +133,6 @@ This release includes . The release is based on commit .
   - Allows for P.min and P.max fields to be specified
   - Additional NSC on the subcatalogs can be enforced
 - (6d57b60) Added subcatalog checks for connected, simple graphs with no loops in PMA_ConnectedSubcatalogFilters.m (lower bound is the tree graph condition and upper bound applies the Erdos-Gallai theorem)
-- (b1bcedd) Added initial implementation of tree_v12DFS. Utilizes NSC.multiedgeA to limit the number of multiedges and loops during the graph generation process.
 - (b1bcedd) Added optional randomizer to the ordering of the graphs in the plot function (use opts.plots.randomize = true)
 - (b1bcedd) Added PMA_Check4PathWithIntermediate.m which checks if there exists a path between a defined start and end node that contains a specified intermediate node
 - (085aab7) Added PMA_SubcatalogEnumerationAlg_v2.m which allows for linear penalty and linear satisfaction constraints to be specified (see PMA_TEST_SubcatalogConstraints.m for a test function)
@@ -148,10 +141,9 @@ This release includes . The release is based on commit .
 - (085aab7) Added PMA_TreeAnalysis.m to help with the standardization of the analysis version of the enumeration algorithms
 - (5091d6b) Added a banner and some toolbox checks to INSTALL_PMA_project.m
 - (6913b24) Added an optional output argument to PMA_RemoveIsoLabeledGraphs.m which generates an array where for every input graph, an index is assigned for the corresponding unique graph (it can be itself). There will be only as many unique indices in isoGraphIdx as unique graphs in the input. See PMA_TEST_StochasticGraphs.m for how it can be used.
-- (58151e1) Added new dependency MFX 68575 which includes a faster implementation of base2dec
 - (58151e1) Added PMA_UpdateLn.m which updates Ln from L if any Graphs.Ln is nan (i.e., L changed). Faster than the previous method that updated Ln whenever L changed
 - (58151e1) Added version numbers for the python dependencies in the INSTALL_PMA_project.m
-- (a9149cb) Added patterns examples in \examples\patterns
+
 
 
 
@@ -212,3 +204,19 @@ Considered
 - (5620d6e) Added tree_v10_mex option (seems faster in some cases but more testing is needed)
 - (13ed289) Added mex creation functions for the new algorithms
 - (8326d71) Added additional example to INSTALL_PMA_project.m
+- (a7ac593) Changed unusefulFlag to feasibleFlag for declaring a graph infeasible
+- (58151e1) Added new dependency MFX 68575 which includes a faster implementation of base2dec
+- (f5ef2b1) Removed code from /src/pm/ containing functions found in MFX 52301 (now downloaded in the install file). Some function names have changed
+- (a9149cb) Added patterns examples in \examples\patterns
+- (b9517ad) Refactored parts of src, src/nsc, src/tree, and src/iso (combined TreeEnumerateGather and TreeExploreGather into single function PMA_TreeGather)
+- (bea0de7) Added a root .gitignore to ignore all folders in the project named /.private (and remove redundant gitignores) and all folders named/*_figs
+- (bea0de7) Added some basic graph enumeration examples (perfect matchings, permutations, 1 cycle graphs, labeled-rooted skinny-tree forests)
+- (d0137f1) Changed the internal names of the enumeration algorithms (e.g., PMA_EnumerateAlg1 -> PMA_EnumerationAlg_v1)
+- (d73be8a) Added networkx check in INSTALL_PMA_project.m (not yet available)
+- (6913b24) Fixed a minor issue in PMA_TreeSaveGraphs.m where extra preallocation was used
+- (b1bcedd) Added initial implementation of tree_v12DFS. Utilizes NSC.multiedgeA to limit the number of multiedges and loops during the graph generation process.
+- (b4a6f7e) Changed display functions in GenerateWithSubcatalogs.m to show more information
+- (034b843) Changed default opts.plot.plotfun to 'matlab'
+- (8326d71) Changed README.md
+- (41f5429) Moved some general utility functions to /src/utilities/
+- (ca667b9) Added two additional simple graph examples: unlabeled trivalent connected graphs with 2n vertices and unlabeled-rooted skinny-tree forests on n vertices
