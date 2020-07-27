@@ -10,6 +10,8 @@ This release includes . The release is based on commit .
 - (b9517ad) Fixed a bug in ReorderCRP.m related to line-connectivity constraints. See Test_NSC_LineConstraintsOrdering.m. Some other minor improvements to ReorderCRP.m have been included
 - (b9517ad) Fixed a bug in GenerateWithSubcatalogs.m related to NSC.M changing for different subcatalogs (was potentially too long but should not have changed any results)
 - (b9517ad) Fixed a bug in PMA_ParallelToggle.m related to pyversion execution on all workers
+- (a7ac593) Fixed a bug PMA_GeneratePortsGraph.m when row vectors are provided for C and R
+- (4dbc5b1) Fixed some bugs in suspension extra constraint functions (they are also a bit more efficient)
 
 **Changes**
 - (b4a6f7e) Changed display functions in GenerateWithSubcatalogs.m to show more information
@@ -28,6 +30,16 @@ This release includes . The release is based on commit .
 - (b9517ad) Changed the implementation of PMA_ExpandPossibleAdj.m (now uses repelem)
 - (b9517ad) Changed PMA_ConnectivityMatrix to use logical
 - (b9517ad) Refactored parts of src, src/nsc, src/tree, and src/iso (combined TreeEnumerateGather and TreeExploreGather into single function PMA_TreeGather)
+- (f5ef2b1) Changed the name of the main function to PMA_UniqueFeasibleGraphs.m from UniqueUsefulGraphs.m
+- (f5ef2b1) Removed code from /src/pm/ containing functions found in MFX 52301 (now downloaded in the install file). Some function names have changed
+- (f5ef2b1) Changed implementation of PMA_SortAsPerfectMatching (now about 2x faster)
+- (f5ef2b1) Refactored functions in /src/, src/nsc/, src/tree/
+- (f5ef2b1) Changed README.md with new references and other changes
+- (a7ac593) Move NSC checks to a separate function named PMA_CheckNSCFeasibility.m
+- (a7ac593) Changed unusefulFlag to feasibleFlag for declaring a graph infeasible
+- (a7ac593) Improved the efficiency of some parts of PMA_GenerateFeasibleGraphs.m
+- (5620d6e) Updated mex files for tree_v1 and tree_v8
+- (bea0de7) Changed changem.m to PMA_changem.m to remove a toolbox dependency
 
 **Features**
 - (b4a6f7e) Added more simple checks to RemovedColoredIsosPython.m (two isomorphic graphs must have the same degree and triangle distributions). Potentially will include more simple checks.
@@ -39,4 +51,11 @@ This release includes . The release is based on commit .
 - (79a97bc) Added function that determines the connected components
 - (0b2e600) Added the ability to not use the sort function ReorderCRP.m
 - (b9517ad) Added stochastic versions of v1, v8, and v10 tree algorithms. Removed old implementations
-
+- (f5ef2b1) Added legacy function wrappers for UniqueUsefulGraphs and TreeSaveGraphs in /src/legacy/
+- (a7ac593) Added lower bound calculation from JMD paper (Eqn. 12)
+- (4dbc5b1) Added PMA_DetectCycle.m which checks if an undirected graph has a cycle (based on MFX 29438)
+- (5620d6e) Added silent running feature to INSTALL_PMA_project.m
+- (5620d6e) Added tree_v10_mex option (seems faster in some cases but more testing is needed)
+- (bea0de7) Added a root .gitignore to ignore all folders in the project named /.private (and remove redundant gitignores) and all folders named/*_figs
+- (bea0de7) Added some basic graph enumeration examples (perfect matchings, permutations, 1 cycle graphs, labeled-rooted skinny-tree forests)
+- (bea0de7) Added color library feature in PMA_LabelColors.m (change the color library with opts.plots.colorlib). The default now always colors all labels
