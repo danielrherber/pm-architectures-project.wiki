@@ -2,9 +2,14 @@ Release vX
 
 This release includes . The release is based on commit .
 
-- New plotting features
+
+- New plotting features, changes, and fixes
   - Added color library feature in PMA_LabelColors.m (bea0de7) and custom coloring function (41f5429)
+  - Added optional randomizer to the ordering of the graphs in the plot function (b1bcedd)
+  - Added optional replicate numbers in plots (034b843)
+  - Changed PMA_PlotTreeEnumerate to show what edge was added, sort the tree graph, and other improvements (d0137f1)
   - Changed default ```opts.plot.plotfun``` to ```matlab``` (034b843)
+  - Bug fixes (ca667b9, 74c8524)
 - Major improvements, fixes, and additional features to the labeled graph isomorphism checking methods
   - Additional simple graph invariant checks and improved implementations (b4a6f7e, 79a97bc, 085aab7, 034b843)
   - Fixed issue with checking isomorphisms for labeled multigraphs (1c84354, 41f5429)
@@ -31,12 +36,10 @@ This release includes . The release is based on commit .
 - (b9517ad) Fixed a bug in PMA_ParallelToggle.m related to pyversion execution on all workers
 - (a7ac593) Fixed a bug PMA_GeneratePortsGraph.m when row vectors are provided for C and R
 - (4dbc5b1) Fixed some bugs in suspension extra constraint functions (they are also a bit more efficient)
-- (ca667b9) Fixed a bug in PMA_LabelColors when the number of vertices exceeded the number of colors available
 - (13ed289) Fixed a bug in PMA_TreeGather created in the last commit
 - (d73be8a) Fixed issue in PMA_TreeSaveGraphs.m when M is not large enough
 - (d73be8a) Fixed issue in PMA_ConnectivityMatrix.m for different input A data types
 - (d73be8a) Fixed issue in PMA_PortIsoFIlter.m when data type for M was not sufficient (not uint16)
-- (74c8524) Fixed bug in PMA_PlotMatlab.m and PMA_PlotMatlab2018b.m when the graph has more than 10 replicates
 - (8326d71) Fixed bug with overloaded assert.m in MFX 10922 by deleting it in INSTALL_PMA_project.m
 - (8326d71) Fixed bug in PMA_CheckNSCFeasibility.m when loops are present with NSC.simple
 - (b1bcedd) Fixed bug in INSTALL_PMA_project.m by readding contents after file deletion (assert.m)
@@ -53,7 +56,6 @@ This release includes . The release is based on commit .
 - (b4a6f7e) Changed ex_md161635_Suspension_Extra_Constraints.m to handle better labeling of 'p'-type components
 - (034b843) Changed plot-related options by moving them into opts.plots
 - (034b843) Changed PMA_RemoveIsoColoredGraphsMatlab.m to be more consistent with the python implementation
-- (034b843) Refactored parts of src/plot, src/iso, and src/tree
 - (0b2e600) Changed how ParallelToogle.m works. It will no longer delete/create a parallel pool if one already exists with the correct number of workers
 - (b9517ad) Changed what is printed to the command window with isomethod = 'none' is used to better convey that the graphs might not be unique. Also, made what is printed consistent between some of the methods
 - (b9517ad) Changed the implementation of PMA_RemovedStranded.m (computation time decreased by 3x or more in tested cases)
@@ -68,7 +70,6 @@ This release includes . The release is based on commit .
 - (ca667b9) Changed PMA_PortIsoFilter to retain the original ordering of the graphs (seems to help with reducing the number of isomorphism checks)
 - (ca667b9) Changed PMA_TreeSaveGraphs and other functions to no longer require dispstat. This dependency has been removed from INSTALL_PMA_Project.
 - (d0137f1) Changed the ordering of the inputs for the enumeration algorithms for more consistency
-- (d0137f1) Changed PMA_PlotTreeEnumerate to show what edge was added, sort the tree graph, and other improvements (analysis versions updated to provide this information)
 - (1c84354) Changed PMA_ParallelToggle.m to allow more ways to control parallel pool creation (see PMA_TEST_ParallelToggle.m)
 - (1c84354) Changed how labeled graph isomorphisms are checked
   - PMA_RemoveIsoColoredGraphs.m -> PMA_RemoveIsoLabeledGraphs.m (but legacy call is still possible)
@@ -113,8 +114,6 @@ This release includes . The release is based on commit .
 **Features**
 - (b4a6f7e) Added TreeEnumerateCreatev10.m which is a breadth-first search implementation of v8. This new method should be considered under development. At each level, you can optionally perform for port-type and/or full isomorphism checking (the primary motivation for using BFS). Port-type checking is enabled by default as it is faster, while the full checks are disabled as they are generally quite slow. No mex version is included as it was currently found to be slower.
   - Using the suspension example with the enhancements: v10 = 186 s vs. v8_mex = 243 s; 1.3x improvement!
-- (b4a6f7e) Added PMA_PlotMatlab2018b.m to take advantage of graph plotting features of r2018b
-- (034b843) Added optional replicate numbers in plots (see opts.plots.labelnumflag)
 - (79a97bc) Added function that determines the connected components
 - (0b2e600) Added the ability to not use the sort function ReorderCRP.m
 - (b9517ad) Added stochastic versions of v1, v8, and v10 tree algorithms. Removed old implementations
@@ -133,7 +132,6 @@ This release includes . The release is based on commit .
   - Allows for P.min and P.max fields to be specified
   - Additional NSC on the subcatalogs can be enforced
 - (6d57b60) Added subcatalog checks for connected, simple graphs with no loops in PMA_ConnectedSubcatalogFilters.m (lower bound is the tree graph condition and upper bound applies the Erdos-Gallai theorem)
-- (b1bcedd) Added optional randomizer to the ordering of the graphs in the plot function (use opts.plots.randomize = true)
 - (b1bcedd) Added PMA_Check4PathWithIntermediate.m which checks if there exists a path between a defined start and end node that contains a specified intermediate node
 - (085aab7) Added PMA_SubcatalogEnumerationAlg_v2.m which allows for linear penalty and linear satisfaction constraints to be specified (see PMA_TEST_SubcatalogConstraints.m for a test function)
 - (085aab7) Added in code to help with counting the number of generated and feasible graphs in PMA_GenerateFeasibleGraphs.m
@@ -220,3 +218,10 @@ Considered
 - (8326d71) Changed README.md
 - (41f5429) Moved some general utility functions to /src/utilities/
 - (ca667b9) Added two additional simple graph examples: unlabeled trivalent connected graphs with 2n vertices and unlabeled-rooted skinny-tree forests on n vertices
+- (ca667b9) Fixed a bug in PMA_LabelColors when the number of vertices exceeded the number of colors available
+- (74c8524) Fixed bug in PMA_PlotMatlab.m and PMA_PlotMatlab2018b.m when the graph has more than 10 replicates
+- (034b843) Refactored parts of src/plot, src/iso, and src/tree
+- (b4a6f7e) Added PMA_PlotMatlab2018b.m to take advantage of graph plotting features of r2018b
+- (d0137f1) Changed PMA_PlotTreeEnumerate to show what edge was added, sort the tree graph, and other improvements (analysis versions updated to provide this information)
+- (b1bcedd) Added optional randomizer to the ordering of the graphs in the plot function (use opts.plots.randomize = true)
+- (034b843) Added optional replicate numbers in plots (see opts.plots.labelnumflag)
