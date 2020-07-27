@@ -22,7 +22,10 @@ This release includes . The release is based on commit .
   - Added many OEIS examples with a standardized method for evaluating them (41f5429, 8d74a09, 085aab7, b1bcedd, 5091d6b, 58151e1, bea0de7, ca667b9)
   - Added patterns examples (a9149cb)
 - New enumeration algorithms
-  -  Added ```tree_v12DFS``` which utilizes ```NSC.multiedgeA``` to limit the number of multiedges and loops during the graph generation process (b1bcedd)
+  - Added TreeEnumerateCreatev10.m which is a breadth-first search implementation of v8 (b4a6f7e)
+  - Added ```tree_v12DFS``` which utilizes ```NSC.multiedgeA``` to limit the number of multiedges and loops during the graph generation process (b1bcedd)
+- Performance improvements to many subfunctions (41f5429, 58151e1, a9149cb, f5ef2b1, b9517ad, b1bcedd)
+
 
 
 ***
@@ -58,12 +61,10 @@ This release includes . The release is based on commit .
 - (034b843) Changed PMA_RemoveIsoColoredGraphsMatlab.m to be more consistent with the python implementation
 - (0b2e600) Changed how ParallelToogle.m works. It will no longer delete/create a parallel pool if one already exists with the correct number of workers
 - (b9517ad) Changed what is printed to the command window with isomethod = 'none' is used to better convey that the graphs might not be unique. Also, made what is printed consistent between some of the methods
-- (b9517ad) Changed the implementation of PMA_RemovedStranded.m (computation time decreased by 3x or more in tested cases)
 - (b9517ad) Changed the implementation of PMA_GeneratePortsGraph.m
 - (b9517ad) Changed the implementation of PMA_ExpandPossibleAdj.m (now uses repelem)
 - (b9517ad) Changed PMA_ConnectivityMatrix to use logical
 - (f5ef2b1) Changed the name of the main function to PMA_UniqueFeasibleGraphs.m from UniqueUsefulGraphs.m
-- (f5ef2b1) Changed implementation of PMA_SortAsPerfectMatching (now about 2x faster)
 - (a7ac593) Move NSC checks to a separate function named PMA_CheckNSCFeasibility.m
 - (a7ac593) Improved the efficiency of some parts of PMA_GenerateFeasibleGraphs.m
 - (bea0de7) Changed changem.m to PMA_changem.m to remove a toolbox dependency
@@ -83,8 +84,6 @@ This release includes . The release is based on commit .
   - Subcatalogs are sorted by total number of ports
   - Both graph generation and isomorphism checking for each subcatalog is done on the same job (previously all graphs generated then isomorphism checking)
 - (6d57b60) Changed PMA_DefaultNSC.m to handle new NSCs and now potentially modifies (L,P,R)
-- (41f5429) Improvements to PMA_PadCatRowVectors.m, PMA_ConnCompBins.m, and PMA_BinBasedSorting.m
-- (41f5429) Improvements to PMA_RemovedStranded.m using PMA_ConnCompBins.m
 - (41f5429) Removed all dependence on PMA_IsoBFS.m (now PMA_RemoveIsoLabeledGraphs.m)
 - (41f5429) Renamed closeallbio to PMA_closeallbio (although closeallbio still works)
 - (b1bcedd) Changed the names of some of the NSC fields
@@ -94,26 +93,16 @@ This release includes . The release is based on commit .
   - NSC.A -> NSC.directA
   - opts.subcatalogfun -> NSC.userCatalogNSC
   - opts.customfun -> NSC.userGraphNSC
-- (b1bcedd) Improved PMAex_md161635_suspensionConstraints.m
 - (085aab7) Split up PMA_ConnectedSubcatalogFilters.m into PMA_SimpleGraphFilter.m and PMA_TreeFilter.m because the subcatalog checks can be applied to different cases (connected vs. nonconnected simple graphs)
 - (5091d6b) Changed implementation of PMA_SubcatalogEnumerationAlg_v2.m to be faster
 - (5091d6b) Changed implementation of PMA_RemoveIsoLabeledGraphs.m to precompute graph invariant comparisons using unique
 - (58151e1) Changed PMA_UniqueFeasibleGraphs.m to return opts as the second output
-- (58151e1) Minor improvements to PMAex_md161635_suspensionConstraints.m
-- (a9149cb) Updated main README
-  - Updated references, including the new IDETC 2020 paper describing many enhancements
-  - Added links for the dependencies
-  - Fixed image
-- (a9149cb) Improved the case when a subcatalog has zero ports (tests indicate 2.4x improvement)
-- (b780435) Changed formatting, indentation, and trailing spaces in many files
 - (b780435) Updated structured graph code
   - Examples work again but not all methods seem to be working
   - Using the prefix PMA_STRUCT_* for the files associated with generating structured graphs
   - Enabled better parallel computing and a display function in PMA_STRUCT_UniqueUsefulGraphs.m
 
 **Features**
-- (b4a6f7e) Added TreeEnumerateCreatev10.m which is a breadth-first search implementation of v8. This new method should be considered under development. At each level, you can optionally perform for port-type and/or full isomorphism checking (the primary motivation for using BFS). Port-type checking is enabled by default as it is faster, while the full checks are disabled as they are generally quite slow. No mex version is included as it was currently found to be slower.
-  - Using the suspension example with the enhancements: v10 = 186 s vs. v8_mex = 243 s; 1.3x improvement!
 - (79a97bc) Added function that determines the connected components
 - (0b2e600) Added the ability to not use the sort function ReorderCRP.m
 - (b9517ad) Added stochastic versions of v1, v8, and v10 tree algorithms. Removed old implementations
@@ -225,3 +214,15 @@ Considered
 - (d0137f1) Changed PMA_PlotTreeEnumerate to show what edge was added, sort the tree graph, and other improvements (analysis versions updated to provide this information)
 - (b1bcedd) Added optional randomizer to the ordering of the graphs in the plot function (use opts.plots.randomize = true)
 - (034b843) Added optional replicate numbers in plots (see opts.plots.labelnumflag)
+- (a9149cb) Improved the case when a subcatalog has zero ports (tests indicate 2.4x improvement)
+- (b780435) Changed formatting, indentation, and trailing spaces in many files
+- (41f5429) Improvements to PMA_PadCatRowVectors.m, PMA_ConnCompBins.m, and PMA_BinBasedSorting.m
+- (41f5429) Improvements to PMA_RemovedStranded.m using PMA_ConnCompBins.m
+- (58151e1) Minor improvements to PMAex_md161635_suspensionConstraints.m
+- (f5ef2b1) Changed implementation of PMA_SortAsPerfectMatching (now about 2x faster)
+- (b9517ad) Changed the implementation of PMA_RemovedStranded.m (computation time decreased by 3x or more in tested cases)
+- (a9149cb) Updated main README
+  - Updated references, including the new IDETC 2020 paper describing many enhancements
+  - Added links for the dependencies
+  - Fixed image
+- (b1bcedd) Improved PMAex_md161635_suspensionConstraints.m
