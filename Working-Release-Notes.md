@@ -5,15 +5,11 @@ This release includes . The release is based on commit .
 - Added many OEIS examples with a standardized method for evaluating them (41f5429, 8d74a09, 085aab7, b1bcedd, 5091d6b, 58151e1)
 - New plotting features
   - Added color library feature in PMA_LabelColors.m (bea0de7) and custom coloring function (41f5429)
-
-
 - Major improvements, fixes, and additional features to the labeled graph isomorphism checking methods
-  - Additional simple checks and improved implementations (b4a6f7e, 79a97bc, 085aab7, 034b843)
-  - Added ```py-networkx``` option but is not generally faster than ```py-igraph``` (1c84354)
+  - Additional simple graph invariant checks and improved implementations (b4a6f7e, 79a97bc, 085aab7, 034b843)
   - Fixed issue with checking isomorphisms for labeled multigraphs (1c84354, 41f5429)
-
-
-
+  - Added ```py-networkx``` option but is not generally faster than ```py-igraph``` (1c84354)
+- Mex files for the different tree algorithms are now generated during installation (ca667b9, 5620d6e, 58151e1, 13ed289)
 
 ***
 
@@ -28,7 +24,6 @@ This release includes . The release is based on commit .
 - (4dbc5b1) Fixed some bugs in suspension extra constraint functions (they are also a bit more efficient)
 - (ca667b9) Fixed a bug in PMA_LabelColors when the number of vertices exceeded the number of colors available
 - (13ed289) Fixed a bug in PMA_TreeGather created in the last commit
-- (d0137f1) Fixed warning in PMA_EnumerateAlg_v10 mex creation
 - (d73be8a) Fixed issue in PMA_TreeSaveGraphs.m when M is not large enough
 - (d73be8a) Fixed issue in PMA_ConnectivityMatrix.m for different input A data types
 - (d73be8a) Fixed issue in PMA_PortIsoFIlter.m when data type for M was not sufficient (not uint16)
@@ -67,7 +62,6 @@ This release includes . The release is based on commit .
 - (a7ac593) Move NSC checks to a separate function named PMA_CheckNSCFeasibility.m
 - (a7ac593) Changed unusefulFlag to feasibleFlag for declaring a graph infeasible
 - (a7ac593) Improved the efficiency of some parts of PMA_GenerateFeasibleGraphs.m
-- (5620d6e) Updated mex files for tree_v1 and tree_v8
 - (bea0de7) Changed changem.m to PMA_changem.m to remove a toolbox dependency
 - (ca667b9) Changed PMA_PortIsoFilter to retain the original ordering of the graphs (seems to help with reducing the number of isomorphism checks)
 - (ca667b9) Changed PMA_TreeSaveGraphs and other functions to no longer require dispstat. This dependency has been removed from INSTALL_PMA_Project.
@@ -102,8 +96,6 @@ This release includes . The release is based on commit .
   - opts.customfun -> NSC.userGraphNSC
 - (b1bcedd) Improved PMAex_md161635_suspensionConstraints.m
 - (085aab7) Split up PMA_ConnectedSubcatalogFilters.m into PMA_SimpleGraphFilter.m and PMA_TreeFilter.m because the subcatalog checks can be applied to different cases (connected vs. nonconnected simple graphs)
-- (085aab7) Changed elements of the plot style in PMA_PlotTreeEnumerate.m
-- (085aab7) Removed triangles graph invariant because it was slow and not very helpful (see label-shifted spectrum below)
 - (5091d6b) Changed implementation of PMA_SubcatalogEnumerationAlg_v2.m to be faster
 - (5091d6b) Changed implementation of PMA_RemoveIsoLabeledGraphs.m to precompute graph invariant comparisons using unique
 - (58151e1) Changed PMA_UniqueFeasibleGraphs.m to return opts as the second output
@@ -120,7 +112,6 @@ This release includes . The release is based on commit .
   - Enabled better parallel computing and a display function in PMA_STRUCT_UniqueUsefulGraphs.m
 
 **Features**
-  - Using ex_md161635_CaseStudy2 with python iso checking: new = 0.20 s vs. v8_mex = 0.85 s; 4.3x improvement!
 - (b4a6f7e) Added TreeEnumerateCreatev10.m which is a breadth-first search implementation of v8. This new method should be considered under development. At each level, you can optionally perform for port-type and/or full isomorphism checking (the primary motivation for using BFS). Port-type checking is enabled by default as it is faster, while the full checks are disabled as they are generally quite slow. No mex version is included as it was currently found to be slower.
   - Using the suspension example with the enhancements: v10 = 186 s vs. v8_mex = 243 s; 1.3x improvement!
 - (b4a6f7e) Added PMA_PlotMatlab2018b.m to take advantage of graph plotting features of r2018b
@@ -129,14 +120,11 @@ This release includes . The release is based on commit .
 - (0b2e600) Added the ability to not use the sort function ReorderCRP.m
 - (b9517ad) Added stochastic versions of v1, v8, and v10 tree algorithms. Removed old implementations
 - (4dbc5b1) Added PMA_DetectCycle.m which checks if an undirected graph has a cycle (based on MFX 29438)
-- (5620d6e) Added tree_v10_mex option (seems faster in some cases but more testing is needed)
 - (bea0de7) Added a root .gitignore to ignore all folders in the project named /.private (and remove redundant gitignores) and all folders named/*_figs
 - (bea0de7) Added some basic graph enumeration examples (perfect matchings, permutations, 1 cycle graphs, labeled-rooted skinny-tree forests)
-- (ca667b9) Added coder scripts to generate the mex files for different algorithms in /optional/mex/. Mex files are no longer included in the repository; they are automatically generated when INSTALL_PMA_Project is run
 - (ca667b9) Added some additional checking to PMA_SortAsPerfectMatching to handle different cases and provide an error message if the input data does not represent a perfect matching
 - (ca667b9) Added two additional simple graph examples: unlabeled trivalent connected graphs with 2n vertices and unlabeled-rooted skinny-tree forests on n vertices
 - (13ed289) Added new enhancement termed touched vertex promotion. During the enumeration process, when a vertex has at least one edge, it is termed "touched". Touched vertices are now promoted in the list of available edges for selection as the initial vertex in a new edge over vertices that have not been touched. This enhancement still covers the desired graph structure space because simply rearranging the vertices in the graph generation process produces the same graph structure space. The potential advantage is reducing the number of graphs generated. It has been observed that 1) we want to arrive at graphs that are infeasible earlier in the generation process and 2) we want to select vertices that generate fewer branches (feasible edges) earlier in the generation process. This enhancement is a heuristic that tries to help with both of these observations. Therefore, in some cases, the inclusion of this enhancement has reduced instances of infeasible and isomorphic graphs. Additional analysis is needed. Two versions are included based on depth-first and breadth-first search methods. The algorithm for tree_v11DFS is based on tree_v8 with the touched vertex enhancement. The algorithm for tree_v11BFS is based on tree_v10 with the touched vertex enhancement.
-- (13ed289) Added mex creation functions for the new algorithms
 - (d0137f1) Added analysis functions for the remaining algorithms (tree_v10, tree_v11DFS, and tree_v11BFS)
 - (d0137f1) Added exposed options for the BFS algorithms (see PMA_DefaultOpts)
 - (d0137f1) Added a test function that runs all the algorithms (see PMA_TEST_Algorithms)
@@ -151,7 +139,6 @@ This release includes . The release is based on commit .
   - Allows for P.min and P.max fields to be specified
   - Additional NSC on the subcatalogs can be enforced
 - (6d57b60) Added subcatalog checks for connected, simple graphs with no loops in PMA_ConnectedSubcatalogFilters.m (lower bound is the tree graph condition and upper bound applies the Erdos-Gallai theorem)
-- (8326d71) Added additional example to INSTALL_PMA_project.m
 - (b1bcedd) Added initial implementation of tree_v12DFS. Utilizes NSC.multiedgeA to limit the number of multiedges and loops during the graph generation process.
 - (b1bcedd) Added optional randomizer to the ordering of the graphs in the plot function (use opts.plots.randomize = true)
 - (b1bcedd) Added PMA_Check4PathWithIntermediate.m which checks if there exists a path between a defined start and end node that contains a specified intermediate node
@@ -163,7 +150,6 @@ This release includes . The release is based on commit .
 - (6913b24) Added an optional output argument to PMA_RemoveIsoLabeledGraphs.m which generates an array where for every input graph, an index is assigned for the corresponding unique graph (it can be itself). There will be only as many unique indices in isoGraphIdx as unique graphs in the input. See PMA_TEST_StochasticGraphs.m for how it can be used.
 - (58151e1) Added new dependency MFX 68575 which includes a faster implementation of base2dec
 - (58151e1) Added PMA_UpdateLn.m which updates Ln from L if any Graphs.Ln is nan (i.e., L changed). Faster than the previous method that updated Ln whenever L changed
-- (58151e1) Added mex option for tree_v12DFS (including coder and test files)
 - (58151e1) Added version numbers for the python dependencies in the INSTALL_PMA_project.m
 - (a9149cb) Added patterns examples in \examples\patterns
 
@@ -216,3 +202,13 @@ Considered
 - (41f5429) Added custom label coloring function option to PMA_LabelColors.m
 - (f5ef2b1) Added legacy function wrappers for UniqueUsefulGraphs and TreeSaveGraphs in /src/legacy/
 - (a7ac593) Added lower bound calculation from JMD paper (Eqn. 12)
+  - Using ex_md161635_CaseStudy2 with python iso checking: new = 0.20 s vs. v8_mex = 0.85 s; 4.3x improvement!
+- (085aab7) Changed elements of the plot style in PMA_PlotTreeEnumerate.m
+- (085aab7) Removed triangles graph invariant because it was slow and not very helpful (see label-shifted spectrum below)
+- (d0137f1) Fixed warning in PMA_EnumerateAlg_v10 mex creation
+- (58151e1) Added mex option for tree_v12DFS (including coder and test files)
+- (5620d6e) Updated mex files for tree_v1 and tree_v8
+- (ca667b9) Added coder scripts to generate the mex files for different algorithms in /optional/mex/. Mex files are no longer included in the repository; they are automatically generated when INSTALL_PMA_Project is run
+- (5620d6e) Added tree_v10_mex option (seems faster in some cases but more testing is needed)
+- (13ed289) Added mex creation functions for the new algorithms
+- (8326d71) Added additional example to INSTALL_PMA_project.m
