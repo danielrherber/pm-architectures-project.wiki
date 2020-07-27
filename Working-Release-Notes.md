@@ -12,6 +12,12 @@ This release includes . The release is based on commit .
 - (b9517ad) Fixed a bug in PMA_ParallelToggle.m related to pyversion execution on all workers
 - (a7ac593) Fixed a bug PMA_GeneratePortsGraph.m when row vectors are provided for C and R
 - (4dbc5b1) Fixed some bugs in suspension extra constraint functions (they are also a bit more efficient)
+- (ca667b9) Fixed a bug in PMA_LabelColors when the number of vertices exceeded the number of colors available
+- (13ed289) Fixed a bug in PMA_TreeGather created in the last commit
+- (d0137f1) Fixed warning in PMA_EnumerateAlg_v10 mex creation
+- (d73be8a) Fixed issue in PMA_TreeSaveGraphs.m when M is not large enough
+- (d73be8a) Fixed issue in PMA_ConnectivityMatrix.m for different input A data types
+- (d73be8a) Fixed issue in PMA_PortIsoFIlter.m when data type for M was not sufficient (not uint16)
 
 **Changes**
 - (b4a6f7e) Changed display functions in GenerateWithSubcatalogs.m to show more information
@@ -40,6 +46,13 @@ This release includes . The release is based on commit .
 - (a7ac593) Improved the efficiency of some parts of PMA_GenerateFeasibleGraphs.m
 - (5620d6e) Updated mex files for tree_v1 and tree_v8
 - (bea0de7) Changed changem.m to PMA_changem.m to remove a toolbox dependency
+- (ca667b9) Changed PMA_PortIsoFilter to retain the original ordering of the graphs (seems to help with reducing the number of isomorphism checks)
+- (ca667b9) Changed PMA_TreeSaveGraphs and other functions to no longer require dispstat. This dependency has been removed from INSTALL_PMA_Project.
+- (d0137f1) Changed the internal names of the enumeration algorithms (e.g., PMA_EnumerateAlg1 -> PMA_EnumerationAlg_v1)
+- (d0137f1) Changed the ordering of the inputs for the enumeration algorithms for more consistency
+- (d0137f1) Changed PMA_PlotTreeEnumerate to show what edge was added, sort the tree graph, and other improvements (analysis versions updated to provide this information)
+- (d0137f1) Changed PMA_DefaultOpts and PMA_DefaultNSC to set the required data type for a number of options
+- (d73be8a) Removed extra white space in a number of files
 
 **Features**
 - (b4a6f7e) Added more simple checks to RemovedColoredIsosPython.m (two isomorphic graphs must have the same degree and triangle distributions). Potentially will include more simple checks.
@@ -59,3 +72,12 @@ This release includes . The release is based on commit .
 - (bea0de7) Added a root .gitignore to ignore all folders in the project named /.private (and remove redundant gitignores) and all folders named/*_figs
 - (bea0de7) Added some basic graph enumeration examples (perfect matchings, permutations, 1 cycle graphs, labeled-rooted skinny-tree forests)
 - (bea0de7) Added color library feature in PMA_LabelColors.m (change the color library with opts.plots.colorlib). The default now always colors all labels
+- (ca667b9) Added coder scripts to generate the mex files for different algorithms in /optional/mex/. Mex files are no longer included in the repository; they are automatically generated when INSTALL_PMA_Project is run
+- (ca667b9) Added some additional checking to PMA_SortAsPerfectMatching to handle different cases and provide an error message if the input data does not represent a perfect matching
+- (ca667b9) Added two additional simple graph examples: unlabeled trivalent connected graphs with 2n vertices and unlabeled-rooted skinny-tree forests on n vertices
+- (13ed289) Added new enhancement termed touched vertex promotion. During the enumeration process, when a vertex has at least one edge, it is termed "touched". Touched vertices are now promoted in the list of available edges for selection as the initial vertex in a new edge over vertices that have not been touched. This enhancement still covers the desired graph structure space because simply rearranging the vertices in the graph generation process produces the same graph structure space. The potential advantage is reducing the number of graphs generated. It has been observed that 1) we want to arrive at graphs that are infeasible earlier in the generation process and 2) we want to select vertices that generate fewer branches (feasible edges) earlier in the generation process. This enhancement is a heuristic that tries to help with both of these observations. Therefore, in some cases, the inclusion of this enhancement has reduced instances of infeasible and isomorphic graphs. Additional analysis is needed. Two versions are included based on depth-first and breadth-first search methods. The algorithm for tree_v11DFS is based on tree_v8 with the touched vertex enhancement. The algorithm for tree_v11BFS is based on tree_v10 with the touched vertex enhancement.
+- (13ed289) Added mex creation functions for the new algorithms
+- (d0137f1) Added analysis functions for the remaining algorithms (tree_v10, tree_v11DFS, and tree_v11BFS)
+- (d0137f1) Added exposed options for the BFS algorithms (see PMA_DefaultOpts)
+- (d0137f1) Added a test function that runs all the algorithms (see PMA_TEST_Algorithms)
+- (d73be8a) Added networkx check in INSTALL_PMA_project.m (not yet available)
