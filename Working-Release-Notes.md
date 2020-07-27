@@ -18,6 +18,10 @@ This release includes . The release is based on commit .
 - (d73be8a) Fixed issue in PMA_TreeSaveGraphs.m when M is not large enough
 - (d73be8a) Fixed issue in PMA_ConnectivityMatrix.m for different input A data types
 - (d73be8a) Fixed issue in PMA_PortIsoFIlter.m when data type for M was not sufficient (not uint16)
+- (1c84354) Fixed (finally) issues with checking isomorphisms for labeled multigraphs for py-igraph and matlab options. See PMA_TEST_MultigraphIsomorphism.m test the fix.
+- (74c8524) Fixed bug in PMA_PlotMatlab.m and PMA_PlotMatlab2018b.m when the graph has more than 10 replicates
+- (8326d71) Fixed bug with overloaded assert.m in MFX 10922 by deleting it in INSTALL_PMA_project.m
+- (8326d71) Fixed bug in PMA_CheckNSCFeasibility.m when loops are present with NSC.simple
 
 **Changes**
 - (b4a6f7e) Changed display functions in GenerateWithSubcatalogs.m to show more information
@@ -53,6 +57,30 @@ This release includes . The release is based on commit .
 - (d0137f1) Changed PMA_PlotTreeEnumerate to show what edge was added, sort the tree graph, and other improvements (analysis versions updated to provide this information)
 - (d0137f1) Changed PMA_DefaultOpts and PMA_DefaultNSC to set the required data type for a number of options
 - (d73be8a) Removed extra white space in a number of files
+- (1c84354) Changed PMA_ParallelToggle.m to allow more ways to control parallel pool creation (see PMA_TEST_ParallelToggle.m)
+- (1c84354) Changed how labeled graph isomorphisms are checked
+  - PMA_RemoveIsoColoredGraphs.m -> PMA_RemoveIsoLabeledGraphs.m (but legacy call is still possible)
+  - Combined matlab and python versions (but legacy calls are still possible)
+  - Combined PMA_IsoBFS.m with PMA_RemoveIsoLabeledGraphs.m
+  - Many additional simple checks in PMA_RemoveIsoLabeledGraphs.m that improve execution time
+- (1c84354) Removed extra white space in a number of files
+- 74c8524) Changed the plot style in PMA_PlotTreeEnumerate.m
+- 74c8524) Cleaned up some of the functions in /tests/
+- (6d57b60) Changed PMA_CheckNSCFeasibility.m to be slightly more efficient
+- (6d57b60) Changed how NSC.loops works (you now can specify if loops are allowed or not without it being overwritten in PMA_ExpandPossibleAdj.m)
+- (6d57b60) Changed NSC.counts -> NSC.simple
+- (6d57b60) Changed parts of PMA_GenerateWithSubcatalogs.m
+  - Subcatalogs are sorted by total number of ports
+  - Both graph generation and isomorphism checking for each subcatalog is done on the same job (previously all graphs generated then isomorphism checking)
+- (6d57b60) Changed PMA_DefaultNSC.m to handle new NSCs and now potentially modifies (L,P,R)
+- (8326d71) Changed README.md
+- (41f5429) Moved some general utility functions to /src/utilities/
+- (41f5429) Improvements to PMA_PadCatRowVectors.m, PMA_ConnCompBins.m, and PMA_BinBasedSorting.m
+- (41f5429) Improvements to PMA_RemovedStranded.m using PMA_ConnCompBins.m
+- (41f5429) Removed all dependence on PMA_IsoBFS.m (now PMA_RemoveIsoLabeledGraphs.m)
+- (41f5429) Changed the ordering of some checks in PMA_DefaultNSC.m
+- (41f5429) Renamed PMA_ChangeFolder.m to PMA_Change2PythonFolder.m
+- (41f5429) Renamed closeallbio to PMA_closeallbio (although closeallbio still works)
 
 **Features**
 - (b4a6f7e) Added more simple checks to RemovedColoredIsosPython.m (two isomorphic graphs must have the same degree and triangle distributions). Potentially will include more simple checks.
@@ -81,3 +109,18 @@ This release includes . The release is based on commit .
 - (d0137f1) Added exposed options for the BFS algorithms (see PMA_DefaultOpts)
 - (d0137f1) Added a test function that runs all the algorithms (see PMA_TEST_Algorithms)
 - (d73be8a) Added networkx check in INSTALL_PMA_project.m (not yet available)
+- (1c84354) Added additional options to PMA_DefaultOpts.m
+- (1c84354) Added py-networkx option for check labeled graph isomorphisms (see detectiso_networkx.py). Still does not work with multigraphs
+- (8d74a09) Added a number of OEIS examples to /examples/oeis/ (also moved all examples from /examples/basic/)
+- 74c8524) Added the ability to record infeasible branches in *_analysis.m functions (reports how many branches were possible)
+- 74c8524) Added PMA_FixParentPointers.m to fix the parent vector in tree graphs
+- (6d57b60) Added v11 algorithms that implement the touched vertex promotion enhancement. From now on, all new graph generation algorithms will come in DFS and BFS forms in the same directory.
+- (6d57b60) Added new subcatalog generation method (PMA_SubcatalogEnumerationAlg_v1.m)
+  - Old method used ndgrid with no additional NSCs (other than a potential custom filter)
+  - Allows for P.min and P.max fields to be specified
+  - Additional NSC on the subcatalogs can be enforced
+- (6d57b60) Added subcatalog checks for connected, simple graphs with no loops in PMA_ConnectedSubcatalogFilters.m (lower bound is the tree graph condition and upper bound applies the Erdos-Gallai theorem)
+- (8326d71) Added additional example to INSTALL_PMA_project.m
+- (41f5429) Added custom label coloring function option to PMA_LabelColors.m
+- (41f5429) Added PMA_TEST_MultigraphIsomorphism.m to help test for labeled multigraph isomorphism issues
+- (41f5429) Added OEIS A000598 and A032279
