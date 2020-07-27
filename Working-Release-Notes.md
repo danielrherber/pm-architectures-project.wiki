@@ -6,10 +6,6 @@ There have been many changes to the options (```opts```) and network structure c
 Reviewing the [Examples](https://github.com/danielrherber/pm-architectures-project/blob/master/examples/) may also be helpful.
 The release is based on commit XXXXXXX.
 
-[PMA_changem.m](https://github.com/danielrherber/pm-architectures-project/blob/master/src/utilities/PMA_changem.m)
-
-
-
 ### Summary of the Changes from v3.0:
 - New graph enumeration algorithms
   - Added v10 algorithm which is a breadth-first search implementation of v8 (b4a6f7e, 79a97bc)
@@ -55,8 +51,11 @@ The release is based on commit XXXXXXX.
   - Removed [MFX 44673](https://www.mathworks.com/matlabcentral/fileexchange/44673) (ca667b9)
   - Added [PMA_changem.m](https://github.com/danielrherber/pm-architectures-project/blob/master/src/utilities/PMA_changem.m) to remove a toolbox dependency (bea0de7)
 - Mex files for the different graph enumeration algorithms are now generated during installation (ca667b9, 5620d6e, 58151e1, 13ed289)
-- Changed PMA_ParallelToggle.m to allow more ways to control parallel pool creation (1c84354, 0b2e600, b9517ad, b1bcedd)
-- Fixed bug in PMA_SortAsPerfectMatching.m where the data type was too small (int8 -> int16) but some previous (old) examples now run out of memory on certain configurations (085aab7)
+- Changed [PMA_ParallelToggle.m](https://github.com/danielrherber/pm-architectures-project/blob/master/src/PMA_ParallelToggle.m) to allow more ways to control parallel pool creation (1c84354, 0b2e600, b9517ad, b1bcedd)
+- Fixed bug in [PMA_SortAsPerfectMatching.m](https://github.com/danielrherber/pm-architectures-project/blob/master/src/pm/PMA_SortAsPerfectMatching.m) where the data type was too small (int8 -> int16) but some previous (old) examples now run out of memory on certain configurations (085aab7)
 - Performance improvements to many subfunctions (41f5429, 58151e1, a9149cb, f5ef2b1, b9517ad, b1bcedd, 4dbc5b1, a7ac593)
-- New helper functions for connected components (79a97bc), cycle detection (4dbc5b1), parent pointers (74c8524), and decimal labels (58151e1)
+- New helper functions for [connected components bins](https://github.com/danielrherber/pm-architectures-project/blob/master/src/utilities/PMA_ConnCompBins.m) (79a97bc), [cycle detection](https://github.com/danielrherber/pm-architectures-project/blob/master/src/utilities/PMA_DetectCycle.m) (4dbc5b1), [parent pointers](https://github.com/danielrherber/pm-architectures-project/blob/master/src/utilities/PMA_FixParentPointers.m) (74c8524), and [decimal labels](https://github.com/danielrherber/pm-architectures-project/blob/master/src/utilities/PMA_UpdateLn.m) (58151e1)
 - Fixed issues some issues with generating structured graphs but not all methods are working at the time of release (b780435)
+
+
+
